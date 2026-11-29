@@ -1940,8 +1940,8 @@ body.page-account .cdesk{display:none}
 .dstrip button[aria-pressed="true"] :is(small,em){color:rgba(255,255,255,.85)}
 @media (max-width:640px){.dstrip{display:flex;overflow-x:auto;scrollbar-width:none;gap:6px}.dstrip::-webkit-scrollbar{display:none}.dstrip button{flex:0 0 46px;padding:5px 2px}.dstrip b{font-size:16px}.dstrip em{display:none}}
 /* keep the Travel Desk out of the hero: it appears once the visitor scrolls */
-body:not(.tb-on) .cdesk{visibility:hidden}
-body:not(.tb-on) .cdesk *{visibility:hidden!important}
+body:not(.tb-on) .cdesk:not(.open){visibility:hidden}
+body:not(.tb-on) .cdesk:not(.open) *{visibility:hidden!important}
 body.tb-on .cdesk{animation:cdIn .6s var(--ease) both}
 /* "Your trips" hidden for now: set showTrips:true in config.js to bring it back */
 body.no-trips #bookings,body.no-trips .fq-trips,body.no-trips a[href="#bookings"]:not(#acctBtn):not(#tbAcct),body.no-trips footer li:has(> [href="#bookings"]){display:none!important}
@@ -1994,6 +1994,23 @@ header nav#mainNav a.pop svg.i{animation:navPop .6s var(--ease)}
 header::before{opacity:.18}
 .hprog{position:absolute;left:0;right:0;top:0;height:3px;z-index:1;clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0);background:linear-gradient(90deg,var(--c-bus) 0 25%,var(--c-tour) 25% 50%,var(--c-cab) 50% 75%,var(--c-ttd) 75% 100%);pointer-events:none}
 @media (prefers-reduced-motion:reduce){.nind::after,header nav#mainNav a.pop svg.i{animation:none}}
+/* ---------- navbar v4: calmer motion, fuller bar ---------- */
+.nind.to-r{transition:right .5s cubic-bezier(.22,1,.36,1),left .78s cubic-bezier(.22,1,.36,1) .05s,opacity .3s,background .6s ease,box-shadow .6s ease}
+.nind.to-l{transition:left .5s cubic-bezier(.22,1,.36,1),right .78s cubic-bezier(.22,1,.36,1) .05s,opacity .3s,background .6s ease,box-shadow .6s ease}
+header nav#mainNav a{transition:color .45s ease}
+header nav#mainNav a svg.i{transition:background .45s ease,color .45s ease,transform .5s cubic-bezier(.22,1,.36,1)}
+header .wrap{gap:22px}
+header nav#mainNav{gap:6px!important}
+header nav#mainNav a{padding:7px 20px 7px 7px}
+.hdesk{display:flex;align-items:center;gap:10px;margin-left:auto;border:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink);background:#fff;padding:5px 16px 5px 5px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .35s,transform .35s var(--ease)}
+.hdesk:hover{box-shadow:inset 0 0 0 1.5px var(--c-cab),0 12px 24px -16px rgba(38,42,49,.5);transform:translateY(-1px)}
+.hd-ic{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#5FA393,#3E7A6C)}
+.hd-ic svg.i{width:19px;height:19px}
+.hd-ic i{position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#2ECC71;box-shadow:0 0 0 2px #fff}
+.hd-t small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);line-height:1.1}
+.hd-t b{display:block;font-size:14.5px;line-height:1.2}
+@media (max-width:1240px){.hd-t{display:none}.hdesk{padding:5px}}
+@media (max-width:1100px){.hdesk{display:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2055,6 +2072,7 @@ header::before{opacity:.18}
       <a href="#darshan" data-sec="darshan"><svg class="i" viewBox="0 0 34 34"><use href="#i-temple"/></svg>TTD</a>
     </nav>
     <a class="hbk" href="#bookings" data-sec="bookings" aria-label="My bookings" id="acctBtn"><span class="av" id="acctAv" hidden></span><svg class="i" id="acctIco"><use href="#i-ticket"/></svg><span class="hbk-t">My bookings</span><span class="count" id="bkCount">0</span></a>
+    <button class="hdesk" type="button" id="hDesk" aria-label="Open the SGVK travel desk"><span class="hd-ic"><svg class="i"><use href="#i-headset"/></svg><i></i></span><span class="hd-t"><small>Travel desk</small><b>Talk to us</b></span></button>
     <a class="btn c sm hcta" href="#search" data-cursor="Search">Book a ride <svg><use href="#arrow"/></svg></a>
   </div>
 </header>
@@ -2893,7 +2911,7 @@ document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');i
   if(h==="#tours"){e.preventDefault();showTours();return}
   if((document.body.classList.contains("page-results")||document.body.classList.contains("page-ttd")||document.body.classList.contains("page-account")||document.body.classList.contains("page-tours"))&&h!=="#"){e.preventDefault();showHome(h==="#top"?null:h);return}
   /* sections render lazily, so a long jump can land short: scroll, then settle on the exact spot */
-  const el=h.length>1&&document.querySelector(h);if(el&&!a.hasAttribute("data-close")){e.preventDefault();const go=b=>el.scrollIntoView({block:h==="#search"?"center":"start",behavior:b});go(reduce?"auto":"smooth");clearTimeout(window.__nt);window.__nt=setTimeout(()=>go("auto"),reduce?0:650)}},true);
+  const el=h.length>1&&document.querySelector(h);if(el&&!a.hasAttribute("data-close")){e.preventDefault();if(a.dataset.sec)navLock(a.dataset.sec);const go=b=>el.scrollIntoView({block:h==="#search"?"center":"start",behavior:b});go(reduce?"auto":"smooth");clearTimeout(window.__nt);window.__nt=setTimeout(()=>go("auto"),reduce?0:650)}},true);
 const bucket=m=>{const h=(m%1440)/60;return h<6?0:h<12?1:h<18?2:3};
 function renderBuses(){
   let L=S.list.filter(b=>(!S.dep.size||S.dep.has(String(bucket(b.dep))))&&(!S.type.size||[...S.type].every(f=>f==="ac"?b.t.ac:f==="nonac"?!b.t.ac:f==="sleeper"?b.t.sl:!b.t.sl))
@@ -3492,6 +3510,7 @@ $("#glClose").onclick=()=>$("#glBox").hidden=true;$("#glBox").addEventListener("
   document.addEventListener("click",e=>{if(d.classList.contains("open")&&!d.contains(e.target))set(false)});
   let seen=false;try{seen=!!sessionStorage.getItem("sgvkHint")}catch(e){}
   if(!seen){setTimeout(()=>d.classList.add("hint"),2200);setTimeout(()=>d.classList.remove("hint"),10000)}})();
+$("#hDesk").addEventListener("click",e=>{e.stopPropagation();const d=$("#sdock");if(!d.classList.contains("open"))$("#cdFab").click()});
 /* quick enquiry */
 $("#qkPkg").innerHTML=`<option value="tirupati">Tirupati darshan tour</option>`+`<option value="bus">Bus tickets</option><option value="cab">Cab</option><option value="other">Something else</option>`;
 $("#qkPax").innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}"${i===1?" selected":""}>${i+1}</option>`).join("");
@@ -3530,10 +3549,16 @@ function placeInd(){const n=$("#mainNav"),ind=$("#navInd"),a=n&&n.querySelector(
   placeInd.last=a;ind.dataset.l=L;ind.style.left=L+"px";ind.style.right=R+"px";ind.classList.add("on")}
 addEventListener("resize",()=>requestAnimationFrame(placeInd));
 try{document.fonts.ready.then(()=>requestAnimationFrame(placeInd))}catch(e){}
-function onScroll(){const y=scrollY;
+/* a tap in the navbar moves the highlight straight to its target; scroll-spy waits until the page stops */
+let NAVLOCK=null,navLockT=0,navLockMax=0;
+function navLock(sec){NAVLOCK=sec;$$("[data-sec]").forEach(x=>x.classList.toggle("cur",x.dataset.sec===sec));placeInd();
+  clearTimeout(navLockT);clearTimeout(navLockMax);navLockT=setTimeout(navUnlock,900);navLockMax=setTimeout(navUnlock,2500)}
+function navUnlock(){if(!NAVLOCK)return;NAVLOCK=null;clearTimeout(navLockT);clearTimeout(navLockMax);onScroll()}
+["wheel","touchstart","keydown"].forEach(t=>addEventListener(t,e=>{if(NAVLOCK&&!(t==="keydown"&&e.key==="Enter"))navUnlock()},{passive:true}));
+function onScroll(){const y=scrollY;if(NAVLOCK){clearTimeout(navLockT);navLockT=setTimeout(navUnlock,180)}
   if(!reduce&&y<innerHeight*1.2)$("#heroBg").style.transform=`translateY(${y*.22}px)`;
   let cs="top";if(document.body.classList.contains("page-results"))cs="top";else if(document.body.classList.contains("page-ttd"))cs="darshan";else if(document.body.classList.contains("page-account"))cs="account";else if(document.body.classList.contains("page-tours"))cs="packages";else for(const id of["packages","cabs","darshan","amenities","bookings"]){const el=document.getElementById(id);if(el.offsetParent&&el.getBoundingClientRect().top<=innerHeight*.4)cs=id}
-  $$("[data-sec]").forEach(a=>a.classList.toggle("cur",a.dataset.sec===cs));placeInd();$("#hdr").classList.toggle("scrolled",y>8);{const H=document.documentElement.scrollHeight-innerHeight;$("#hProg").style.setProperty("--p",H>0?Math.min(1,y/H):0)}document.body.classList.toggle("tb-on",y>140||document.body.classList.contains("page-results")||document.body.classList.contains("page-ttd")||document.body.classList.contains("page-account")||document.body.classList.contains("page-tours"));
+  if(NAVLOCK)cs=NAVLOCK;$$("[data-sec]").forEach(a=>a.classList.toggle("cur",a.dataset.sec===cs));placeInd();$("#hdr").classList.toggle("scrolled",y>8);{const H=document.documentElement.scrollHeight-innerHeight;$("#hProg").style.setProperty("--p",H>0?Math.min(1,y/H):0)}document.body.classList.toggle("tb-on",y>140||document.body.classList.contains("page-results")||document.body.classList.contains("page-ttd")||document.body.classList.contains("page-account")||document.body.classList.contains("page-tours"));
   $("#totop").classList.toggle("show",y>innerHeight*1.2)}
 addEventListener("scroll",onScroll,{passive:true});
 $("#modify").onclick=()=>{setTab("bus");showHome("#search");$("#bTo").focus({preventScroll:true})};
