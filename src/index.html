@@ -1983,7 +1983,7 @@ header nav#mainNav a.cur svg.i{color:var(--nc);background:#fff}
 header nav#mainNav a{font-family:var(--f-serif);font-size:19px;font-weight:700;letter-spacing:.005em;line-height:1}
 header nav#mainNav a.cur{font-style:italic}
 @media (min-width:1101px) and (max-width:1240px){header nav#mainNav a{font-size:17.5px}}
-.nind{width:auto!important;transform:none!important;left:0;right:100%;transition:left .55s var(--ease),right .55s var(--ease),opacity .3s,background .45s,box-shadow .45s}
+.nind{width:auto!important;left:0;right:100%;transition:left .55s var(--ease),right .55s var(--ease),opacity .3s,background .45s,box-shadow .45s}
 .nind.to-r{transition:right .38s cubic-bezier(.3,.9,.3,1),left .7s cubic-bezier(.6,0,.2,1) .06s,opacity .3s,background .45s,box-shadow .45s}
 .nind.to-l{transition:left .38s cubic-bezier(.3,.9,.3,1),right .7s cubic-bezier(.6,0,.2,1) .06s,opacity .3s,background .45s,box-shadow .45s}
 .nind::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 70%);background-size:250% 100%;background-position:120% 0;animation:nindShine 3.6s ease-in-out infinite}
@@ -2011,6 +2011,10 @@ header nav#mainNav a{padding:7px 20px 7px 7px}
 .hd-t b{display:block;font-size:14.5px;line-height:1.2}
 @media (max-width:1240px){.hd-t{display:none}.hdesk{padding:5px}}
 @media (max-width:1100px){.hdesk{display:none}}
+/* navbar v5: no sweeping over the middle items on long jumps */
+.nind{transform:none}
+.nind.jump{transition:none!important}
+header nav#mainNav a{transition:color .35s ease .08s}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3543,10 +3547,20 @@ let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("sh
 let lastY=0;
 function placeInd(){const n=$("#mainNav"),ind=$("#navInd"),a=n&&n.querySelector("a.cur");if(!ind)return;
   if(!a||!a.offsetWidth){ind.classList.remove("on");return}
-  /* liquid pill: the leading edge races ahead, the trailing edge catches up */
-  const L=a.offsetLeft,R=n.clientWidth-L-a.offsetWidth,was=ind.dataset.l===undefined?null:+ind.dataset.l;
-  if(was!==null&&L!==was){ind.classList.toggle("to-r",L>was);ind.classList.toggle("to-l",L<was);if(placeInd.last!==a){a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}}
-  placeInd.last=a;ind.dataset.l=L;ind.style.left=L+"px";ind.style.right=R+"px";ind.classList.add("on")}
+  /* neighbours: the pill glides across. Longer jumps: it dissolves where it was and blooms on the new item,
+     so it never sweeps over the options in between. */
+  const items=[...n.querySelectorAll("a")],L=a.offsetLeft,R=n.clientWidth-L-a.offsetWidth,prev=placeInd.last,
+        far=prev&&prev!==a&&Math.abs(items.indexOf(prev)-items.indexOf(a))>1&&ind.classList.contains("on"),
+        set=()=>{ind.style.left=L+"px";ind.style.right=R+"px"},rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(prev&&prev!==a){a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}
+  placeInd.last=a;
+  if(far&&!rm&&ind.animate){
+    ind.getAnimations().forEach(x=>x.cancel());
+    const out=ind.animate([{opacity:1,transform:"scale(1)",filter:"blur(0)"},{opacity:0,transform:"scale(.9)",filter:"blur(3px)"}],{duration:170,easing:"cubic-bezier(.4,0,1,1)",fill:"forwards"});
+    out.onfinish=()=>{ind.classList.add("jump");set();void ind.offsetWidth;ind.classList.remove("jump");out.cancel();
+      ind.animate([{opacity:0,transform:"scale(.82)",filter:"blur(3px)"},{opacity:1,transform:"scale(1.03)",filter:"blur(0)",offset:.7},{opacity:1,transform:"scale(1)",filter:"blur(0)"}],{duration:520,easing:"cubic-bezier(.22,1,.36,1)"})};
+  }else{const was=ind.dataset.l===undefined?null:+ind.dataset.l;if(was!==null&&L!==was){ind.classList.toggle("to-r",L>was);ind.classList.toggle("to-l",L<was)}set()}
+  ind.dataset.l=L;ind.classList.add("on")}
 addEventListener("resize",()=>requestAnimationFrame(placeInd));
 try{document.fonts.ready.then(()=>requestAnimationFrame(placeInd))}catch(e){}
 /* a tap in the navbar moves the highlight straight to its target; scroll-spy waits until the page stops */
