@@ -2149,12 +2149,66 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
   .rx-list::-webkit-scrollbar{display:none}
   .rx-row{flex:0 0 78%;scroll-snap-align:start;padding:13px 14px;gap:12px}
   .rx-row:hover{transform:none}
-  .rx-row{grid-template-columns:auto minmax(0,1fr);flex-basis:74%}
+  .rx-row{grid-template-columns:auto minmax(0,1fr);flex-basis:88%}
   .rx-f{display:none}
   .rx-cc{font-size:14.5px;white-space:nowrap;min-width:0}
   .rx-cc b{overflow:hidden;text-overflow:ellipsis}
 }
 @media (prefers-reduced-motion:reduce){.rx-arc{animation:none;stroke-dashoffset:0}.rx-pulse{animation:none}.rx-in{animation:none}}
+/* ---------- Popular routes v4: editorial journey stage ---------- */
+.js-stage{position:relative;border-radius:30px;overflow:hidden;min-height:520px;display:flex;
+  background:radial-gradient(120% 90% at 100% 0%,#F6E6E4 0%,rgba(246,230,228,0) 55%),radial-gradient(90% 80% at 0% 100%,#EFEAF6 0%,rgba(239,234,246,0) 60%),#FFFDFC;
+  box-shadow:inset 0 0 0 1px var(--line),0 40px 80px -60px rgba(142,63,71,.6)}
+.js-stage::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(184,92,98,.045) 0 1px,transparent 1px 88px);pointer-events:none}
+.js-in{position:relative;flex:1;display:flex;flex-direction:column;padding:34px 38px 32px;animation:jsIn .7s cubic-bezier(.22,1,.36,1)}
+@keyframes jsIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.js-num{position:absolute;right:26px;top:-34px;font-family:var(--f-serif);font-style:italic;font-weight:600;font-size:250px;line-height:1;color:#B85C62;opacity:.07;pointer-events:none;letter-spacing:-.04em}
+.js-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.js-tag{display:inline-flex;align-items:center;gap:10px;color:var(--c-bus)}
+.js-tag i{width:28px;height:1.5px;background:currentColor}
+.js-route{flex:1;display:grid;grid-template-columns:1fr;align-content:center;gap:18px;padding:26px 0 22px}
+.js-city small{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.js-city b{display:block;font-family:var(--f-serif);font-weight:600;font-size:clamp(48px,5.2vw,80px);line-height:.95;letter-spacing:-.015em;color:var(--ink)}
+.js-city.r{text-align:right}
+.js-city.r b{font-style:italic;color:#9A4850}
+.js-track{position:relative;height:34px;display:flex;align-items:center;gap:0;margin:0 4px}
+.js-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2.5px var(--c-bus)}
+.js-dot.b{background:var(--c-bus);box-shadow:0 0 0 6px rgba(184,92,98,.14)}
+.js-line{position:relative;flex:1;height:2px;margin:0 6px;background:repeating-linear-gradient(90deg,#DCC6C8 0 6px,transparent 6px 12px)}
+.js-fill{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%;background:linear-gradient(90deg,#B85C62,#D88C7E);animation:jsFill 1.8s cubic-bezier(.45,0,.2,1) .15s both}
+@keyframes jsFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.js-bus{position:absolute;top:50%;left:12px;width:42px;height:42px;margin-top:-21px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 12px 24px -10px rgba(142,63,71,.55),inset 0 0 0 1px rgba(184,92,98,.18);animation:jsBus 1.8s cubic-bezier(.45,0,.2,1) .15s both}
+.js-bus svg{width:26px;height:26px;stroke:none}
+@keyframes jsBus{from{left:0}to{left:calc(100% - 54px)}}
+.js-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.js-stats div{padding:16px 18px 14px}
+.js-stats div + div{border-left:1px solid var(--line)}
+.js-stats small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.js-stats b{display:block;margin-top:5px;font-weight:700;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.js-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:22px}
+.js-foot small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.js-foot b{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.js-foot span{margin-left:8px;font-size:13px;color:var(--muted)}
+.js-go{min-height:54px;padding:0 28px;font-size:15.5px}
+.rx{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.rx-row{padding:16px 18px;overflow:hidden}
+.rx-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:rgba(255,255,255,.55)}
+.rx-row[aria-selected="true"] .rx-bar{animation:rxBar 5.6s linear both}
+@keyframes rxBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:1100px){.rx{grid-template-columns:1fr}.js-stage{min-height:0}}
+@media (max-width:640px){
+  .js-stage{border-radius:24px}
+  .js-in{padding:22px 20px 20px}
+  .js-num{font-size:150px;top:-20px;right:12px}
+  .js-route{padding:18px 0 16px;gap:12px}
+  .js-city b{font-size:42px}
+  .js-stats div{padding:12px 10px}
+  .js-stats b{font-size:16px}
+  .js-foot b{font-size:26px}
+  .js-foot span{display:none}
+  .js-go{min-height:48px;padding:0 18px}
+}
+@media (prefers-reduced-motion:reduce){.js-in,.js-fill,.js-bus,.rx-row[aria-selected="true"] .rx-bar{animation:none}.js-bus{left:calc(100% - 54px)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3147,40 +3201,31 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-pop]");if(
 /* ---------- routes & destinations ---------- */
 const cheapest=(a,b)=>Math.max(249,Math.round(km(a,b)*TYPES[4].rate/10)*10);
 function renderRoutes(){
-  /* ---- route explorer: list + live map + details card ---- */
+  /* ---- route showcase: an editorial "journey" stage + a numbered index ---- */
   const CODE={Bengaluru:"BLR",Tirupati:"TPT",Hyderabad:"HYD",Vijayawada:"BZA",Chennai:"MAA",Puducherry:"PNY",Mysuru:"MYS",Srisailam:"SRS",Ooty:"OTY",Mumbai:"BOM",Panaji:"GOI"};
-  const code=c=>CODE[c]||c.slice(0,3).toUpperCase();
-  const RT=POP.map(([a,b])=>{const d=km(a,b),h=d/52,dur=h<1?Math.round(h*60)+"m":Math.floor(h)+"h "+String(Math.round(h%1*60)).padStart(2,"0")+"m";return {a,b,d,dur,n:6+(hash(a+b)%5),fare:cheapest(a,b)}});
-  const cities=[...new Set(POP.flat())].filter(c=>CITY[c]),la=cities.map(c=>CITY[c][0]),lo=cities.map(c=>CITY[c][1]);
-  const pd=.8,mnA=Math.min(...la)-pd,mxA=Math.max(...la)+pd,mnO=Math.min(...lo)-pd*1.4,mxO=Math.max(...lo)+pd*1.4;
-  const W=560,H=Math.round(W*(mxA-mnA)/((mxO-mnO)*Math.cos(14*Math.PI/180)));
-  const P=c=>[(CITY[c][1]-mnO)/(mxO-mnO)*W,(mxA-CITY[c][0])/(mxA-mnA)*H];
-  const arc=(a,b)=>{const [x1,y1]=P(a),[x2,y2]=P(b),dx=x2-x1,dy=y2-y1,k=.2,f=v=>v.toFixed(1);return `M${f(x1)} ${f(y1)} Q${f((x1+x2)/2-dy*k)} ${f((y1+y2)/2+dx*k)} ${f(x2)} ${f(y2)}`};
-  const rows=RT.map((r,i)=>`<button type="button" class="rx-row" role="tab" data-ri="${i}" aria-selected="${i===0}"><span class="rx-n">${String(i+1).padStart(2,"0")}</span><span class="rx-c"><span class="rx-cc"><b>${r.a}</b><svg class="rx-ar" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${r.b}</b></span><small>${r.d} km · ~${r.dur} · ${r.n} buses daily</small></span><span class="rx-f"><small>from</small><b>${inr(r.fare)}</b></span></button>`).join("");
-  const net=RT.map(r=>`<path d="${arc(r.a,r.b)}"/>`).join("");
-  const dots=cities.map(c=>{const [x,y]=P(c),end=x>W*.62;return `<g class="rx-city" data-c="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="rx-halo" r="12"/><circle class="rx-dot" r="4.2"/><text x="${end?-10:10}" y="4" text-anchor="${end?"end":"start"}">${c}</text></g>`}).join("");
-  $("#routeList").innerHTML=`<div class="rx">
-    <div class="rx-stage">
-      <div class="rx-map"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><pattern id="rxDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#DCCFD0"/></pattern><linearGradient id="rxGrad" x1="0" x2="1"><stop offset="0" stop-color="#B85C62"/><stop offset="1" stop-color="#D88C7E"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#rxDots)"/><g class="rx-net">${net}</g><g id="rxAct"></g><g class="rx-cities">${dots}</g></svg>
-        <span class="rx-chip"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-bus"/></svg>${RT.length} popular corridors</span></div>
-      <div class="rx-card" id="rxCard" aria-live="polite"></div>
-    </div>
-    <div class="rx-list" role="tablist" aria-label="Popular routes">${rows}</div>
-  </div>`;
-  const act=$("#rxAct"),card=$("#rxCard"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pick=i=>{const r=RT[i],d=arc(r.a,r.b),[x2,y2]=P(r.b),[x1,y1]=P(r.a);
+  const code=c=>CODE[c]||c.slice(0,3).toUpperCase(),two=n=>String(n).padStart(2,"0");
+  const RT=POP.map(([a,b])=>{const d=km(a,b),h=d/52,dur=h<1?Math.round(h*60)+"m":Math.floor(h)+"h "+two(Math.round(h%1*60))+"m";return {a,b,d,dur,n:6+(hash(a+b)%5),fare:cheapest(a,b)}});
+  const rows=RT.map((r,i)=>`<button type="button" class="rx-row" role="tab" data-ri="${i}" aria-selected="${i===0}"><span class="rx-n">${two(i+1)}</span><span class="rx-c"><span class="rx-cc"><b>${r.a}</b><svg class="rx-ar" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${r.b}</b></span><small>${r.d} km · ~${r.dur}</small></span><span class="rx-f"><small>from</small><b>${inr(r.fare)}</b></span><i class="rx-bar" aria-hidden="true"></i></button>`).join("");
+  $("#routeList").innerHTML=`<div class="rx"><div class="js-stage" id="rxCard" aria-live="polite"></div><div class="rx-list" role="tablist" aria-label="Popular routes">${rows}</div></div>`;
+  const card=$("#rxCard"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pick=i=>{const r=RT[i];
     $$(".rx-row").forEach(x=>x.setAttribute("aria-selected",+x.dataset.ri===i));
-    $$(".rx-city").forEach(g=>g.classList.toggle("on",g.dataset.c===r.a||g.dataset.c===r.b));
-    act.innerHTML=`<path class="rx-arc" d="${d}" pathLength="1"/><circle class="rx-pulse" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="9"/><circle class="rx-pulse a" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="9"/><g class="rx-bus"><circle r="15" fill="#fff"/><circle r="15" fill="none" stroke="#B85C62" stroke-width="1.5" opacity=".35"/><use href="#ni-bus" x="-10" y="-10" width="20" height="20"/>${rm?"":`<animateMotion dur="1.8s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" path="${d}"/>`}</g>`;
-    const bus=act.querySelector(".rx-bus");if(rm||!bus.querySelector("animateMotion"))bus.setAttribute("transform",`translate(${x2.toFixed(1)} ${y2.toFixed(1)})`);else try{bus.querySelector("animateMotion").beginElement()}catch(e){bus.setAttribute("transform",`translate(${x2.toFixed(1)} ${y2.toFixed(1)})`)}
-    card.innerHTML=`<div class="rx-in"><div class="rx-top"><span class="rx-tag">Route ${String(i+1).padStart(2,"0")} / ${String(RT.length).padStart(2,"0")}</span><span>Daily · ${r.n} buses</span></div>
-      <div class="rx-codes"><div><b>${code(r.a)}</b><small>${r.a}</small></div><div class="rx-mid"><span>${r.d} km</span><i></i><span>~${r.dur}</span></div><div class="r"><b>${code(r.b)}</b><small>${r.b}</small></div></div>
-      <div class="rx-foot"><div><small>Fares from</small><b>${inr(r.fare)}</b></div><button type="button" class="btn c rx-go" data-pop="${r.a}|${r.b}" data-cursor="Buses">View buses <svg><use href="#arrow"/></svg></button></div></div>`};
+    card.innerHTML=`<div class="js-in">
+      <span class="js-num" aria-hidden="true">${two(i+1)}</span>
+      <div class="js-top"><span class="js-tag"><i></i>Route ${two(i+1)} of ${two(RT.length)}</span><span>Departs daily</span></div>
+      <div class="js-route">
+        <div class="js-city"><small>From · ${code(r.a)}</small><b>${r.a}</b></div>
+        <div class="js-track" aria-hidden="true"><i class="js-dot a"></i><span class="js-line"><span class="js-fill"></span></span><i class="js-dot b"></i><span class="js-bus"><svg viewBox="0 0 24 24"><use href="#ni-bus"/></svg></span></div>
+        <div class="js-city r"><small>To · ${code(r.b)}</small><b>${r.b}</b></div>
+      </div>
+      <div class="js-stats"><div><small>Distance</small><b>${r.d} km</b></div><div><small>Travel time</small><b>~${r.dur}</b></div><div><small>Buses</small><b>${r.n} daily</b></div></div>
+      <div class="js-foot"><div><small>Fares from</small><b>${inr(r.fare)}</b><span>per seat</span></div><button type="button" class="btn c js-go" data-pop="${r.a}|${r.b}" data-cursor="Buses">View buses <svg><use href="#arrow"/></svg></button></div>
+    </div>`};
   let cur=0,auto=null,touched=false;pick(0);
-  $$(".rx-row").forEach(x=>x.addEventListener("click",()=>{touched=true;clearInterval(auto);cur=+x.dataset.ri;pick(cur)}));
-  const rx=$(".rx");["pointerenter","focusin","touchstart"].forEach(t=>rx.addEventListener(t,()=>{clearInterval(auto);auto=null},{passive:true}));
-  rx.addEventListener("pointerleave",()=>{if(!touched&&!rm&&!auto)auto=setInterval(()=>{cur=(cur+1)%RT.length;pick(cur)},5200)});
-  if(!rm&&"IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!touched&&!auto)auto=setInterval(()=>{cur=(cur+1)%RT.length;pick(cur)},5200);else if(!e.isIntersecting){clearInterval(auto);auto=null}}),{threshold:.35}).observe(rx);
+  const step=()=>{cur=(cur+1)%RT.length;pick(cur)},start=()=>{if(!touched&&!rm&&!auto)auto=setInterval(step,5600)},stop=()=>{clearInterval(auto);auto=null};
+  $$(".rx-row").forEach(x=>x.addEventListener("click",()=>{touched=true;stop();cur=+x.dataset.ri;pick(cur)}));
+  const rx=$(".rx");["pointerenter","focusin","touchstart"].forEach(t=>rx.addEventListener(t,stop,{passive:true}));rx.addEventListener("pointerleave",start);
+  if(!rm&&"IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?start():stop()),{threshold:.35}).observe(rx);
   $("#fDirRoutes").innerHTML=POP.map(([a,b])=>`<button class="fl" data-pop="${a}|${b}">${a} to ${b} bus</button>`).join("");
   $("#fDirCities").innerHTML=["Bengaluru","Hyderabad","Chennai","Tirupati","Vijayawada","Mysuru"].filter(c=>CITY[c]).map(c=>`<button class="fl" data-from="${c}">Buses from ${c}</button>`).join("");
   $("#fRoutes").innerHTML=POP.slice(0,5).map(([a,b])=>`<li><button class="fl" data-pop="${a}|${b}">${a} → ${b}</button></li>`).join("");
