@@ -2034,6 +2034,14 @@ svg.ni{stroke:none}
 .st-t .ic svg.ni{width:36px;height:36px;color:inherit}
 .st-t:hover .ic{transform:translateY(-3px) rotate(-5deg) scale(1.06);box-shadow:0 18px 28px -14px var(--sc),inset 0 0 0 1px rgba(0,0,0,.05)}
 @media (max-width:640px){.st-t .ic svg.ni{width:32px;height:32px}}
+/* hover: no tilt, just a quick soft lift */
+header nav#mainNav a svg.i,header nav#mainNav a svg.ni{transition:transform .26s cubic-bezier(.22,1,.36,1),background .3s ease,box-shadow .3s ease,color .3s ease}
+header nav#mainNav a:hover svg.i,header nav#mainNav a:hover svg.ni{transform:translateY(-2px) scale(1.05);box-shadow:0 8px 16px -8px var(--nc)}
+header nav#mainNav a.cur:hover svg.ni{box-shadow:0 8px 16px -8px rgba(0,0,0,.35)}
+.st-t .ic{transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.st-t:hover .ic{transform:translateY(-3px) scale(1.05)}
+@keyframes navPop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:none}}
+header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
