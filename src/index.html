@@ -2084,6 +2084,77 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
   header nav#mainNav,header.past nav#mainNav,header .hdesk,header.past .hdesk{background:transparent!important;box-shadow:none!important;transition:none}
   header nav#mainNav a:not(.cur):hover,header .hdesk:hover{background:rgba(38,42,49,.05)!important;transform:none}
 }
+/* ---------- Popular routes v3: interactive route explorer ---------- */
+.rx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.rx-stage{position:relative;border-radius:28px;overflow:hidden;background:radial-gradient(90% 70% at 20% 10%,#FFFFFF,#FBF4F3 60%,#F4EEF8);box-shadow:inset 0 0 0 1px var(--line),0 30px 70px -50px rgba(142,63,71,.55);min-height:560px;display:flex;flex-direction:column}
+.rx-map{position:relative;flex:1;min-height:0;padding:18px 18px 0}
+.rx-map svg{display:block;width:100%;height:100%;max-height:520px;overflow:visible}
+.rx-net path{fill:none;stroke:#D9C6C8;stroke-width:1.3;stroke-dasharray:3 5;opacity:.9}
+.rx-arc{fill:none;stroke:url(#rxGrad);stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:rxDraw 1.6s cubic-bezier(.45,0,.2,1) forwards;filter:drop-shadow(0 4px 6px rgba(184,92,98,.35))}
+@keyframes rxDraw{to{stroke-dashoffset:0}}
+.rx-pulse{fill:#B85C62;opacity:0;transform-box:fill-box;transform-origin:center;animation:rxPulse 2.2s ease-out 1.5s infinite}
+.rx-pulse.a{animation-delay:.1s;animation-iteration-count:1}
+@keyframes rxPulse{0%{opacity:.35;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+.rx-bus{filter:drop-shadow(0 6px 10px rgba(38,42,49,.3))}
+.rx-city .rx-dot{fill:#fff;stroke:#B9A4A6;stroke-width:1.6;transition:all .4s ease}
+.rx-city .rx-halo{fill:#B85C62;opacity:0;transition:opacity .4s ease}
+.rx-city text{font:600 12.5px var(--f-sans);fill:#7A808B;paint-order:stroke;stroke:#FCF8F7;stroke-width:4px;stroke-linejoin:round;transition:fill .4s ease}
+.rx-city.on .rx-dot{fill:#B85C62;stroke:#fff;stroke-width:2.4;r:6}
+.rx-city.on .rx-halo{opacity:.14}
+.rx-city.on text{fill:var(--ink);font-weight:800;font-size:13.5px}
+.rx-chip{position:absolute;right:22px;top:20px;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink);background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px 12px 6px 6px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
+.rx-chip svg.ni{width:24px;height:24px;stroke:none}
+.rx-card{margin:0 16px 16px;border-radius:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 24px 50px -32px rgba(38,42,49,.5),inset 0 0 0 1px rgba(255,255,255,.9)}
+.rx-in{padding:18px 20px 18px;animation:rxIn .55s cubic-bezier(.22,1,.36,1)}
+@keyframes rxIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rx-top{display:flex;justify-content:space-between;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+.rx-tag{color:var(--c-bus)}
+.rx-codes{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;margin:12px 0 14px}
+.rx-codes b{display:block;font-family:var(--f-serif);font-weight:600;font-size:46px;line-height:.95;letter-spacing:.02em}
+.rx-codes small{display:block;margin-top:4px;font-size:13px;font-weight:600;color:var(--muted)}
+.rx-codes .r{text-align:right}
+.rx-mid{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.rx-mid i{flex:1;height:0;border-top:2px dotted #D9C3C4;position:relative}
+.rx-mid i::after{content:"";position:absolute;right:-2px;top:-5px;width:8px;height:8px;border-radius:50%;background:var(--c-bus)}
+.rx-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;border-top:1px dashed var(--line)}
+.rx-foot small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.rx-foot b{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.rx-go{min-height:48px;padding:0 22px}
+.rx-list{display:flex;flex-direction:column;gap:8px;counter-reset:rx}
+.rx-row{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;border:0;font:inherit;text-align:left;cursor:pointer;color:var(--ink);padding:15px 18px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:background .35s ease,box-shadow .35s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.rx-row:hover{transform:translateX(4px);box-shadow:inset 0 0 0 1px #E3C9CB,0 14px 26px -22px rgba(142,63,71,.6)}
+.rx-row[aria-selected="true"]{background:linear-gradient(135deg,#B85C62,#9A4850);color:#fff;box-shadow:0 18px 34px -20px rgba(142,63,71,.8)}
+.rx-n{font-family:var(--f-serif);font-size:22px;font-weight:600;color:#C9AEB0;min-width:28px}
+.rx-cc{display:flex;align-items:center;gap:8px;font-size:15.5px}
+.rx-cc b{font-weight:700}
+.rx-ar{width:16px;height:16px;color:var(--c-bus);flex:none}
+.rx-c small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}
+.rx-f{text-align:right}
+.rx-f small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.rx-f b{font-size:17px;font-weight:800}
+.rx-row[aria-selected="true"] :is(.rx-n,.rx-c small,.rx-f small){color:rgba(255,255,255,.78)}
+.rx-row[aria-selected="true"] .rx-ar{color:#fff}
+.rx-row:focus-visible{outline:2px solid var(--c-bus);outline-offset:3px}
+@media (max-width:1100px){.rx{grid-template-columns:1fr}.rx-list{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:640px){
+  .rx{gap:14px}
+  .rx-stage{min-height:0;border-radius:22px}
+  .rx-map{height:340px;flex:none;padding:12px 8px 0}
+  .rx-chip{right:12px;top:12px}
+  .rx-card{margin:0 10px 10px}
+  .rx-in{padding:14px 16px}
+  .rx-codes b{font-size:36px}
+  .rx-foot b{font-size:22px}
+  .rx-list{display:flex;flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-20px;padding:2px 20px 8px}
+  .rx-list::-webkit-scrollbar{display:none}
+  .rx-row{flex:0 0 78%;scroll-snap-align:start;padding:13px 14px;gap:12px}
+  .rx-row:hover{transform:none}
+  .rx-row{grid-template-columns:auto minmax(0,1fr);flex-basis:74%}
+  .rx-f{display:none}
+  .rx-cc{font-size:14.5px;white-space:nowrap;min-width:0}
+  .rx-cc b{overflow:hidden;text-overflow:ellipsis}
+}
+@media (prefers-reduced-motion:reduce){.rx-arc{animation:none;stroke-dashoffset:0}.rx-pulse{animation:none}.rx-in{animation:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2404,7 +2475,7 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
 <section data-home id="routes">
   <div class="wrap">
     <div class="sh rv"><span class="eb">Popular routes</span><h2>Where people <span class="serif">are going</span></h2><p>One tap to see every bus on the route, with fares and seats.</p></div>
-    <div class="rtx rv" id="routeList"></div>
+    <div class="rv" id="routeList"></div>
   </div>
 </section>
 
@@ -3076,14 +3147,40 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-pop]");if(
 /* ---------- routes & destinations ---------- */
 const cheapest=(a,b)=>Math.max(249,Math.round(km(a,b)*TYPES[4].rate/10)*10);
 function renderRoutes(){
+  /* ---- route explorer: list + live map + details card ---- */
   const CODE={Bengaluru:"BLR",Tirupati:"TPT",Hyderabad:"HYD",Vijayawada:"BZA",Chennai:"MAA",Puducherry:"PNY",Mysuru:"MYS",Srisailam:"SRS",Ooty:"OTY",Mumbai:"BOM",Panaji:"GOI"};
   const code=c=>CODE[c]||c.slice(0,3).toUpperCase();
-  const info=(a,b)=>{const d=km(a,b),h=d/52,dur=h<1?Math.round(h*60)+"m":Math.floor(h)+"h "+String(Math.round(h%1*60)).padStart(2,"0")+"m";return {d,dur,n:6+(hash(a+b)%5)}};
-  const leg=(a,b)=>`<span class="tk-cities"><span class="tk-c"><b>${code(a)}</b><small>${a}</small></span><span class="tk-path" aria-hidden="true"><i></i><svg class="i"><use href="#i-bus"/></svg></span><span class="tk-c r"><b>${code(b)}</b><small>${b}</small></span></span>`;
-  const [fa,fb]=POP[0],F=info(fa,fb);
-  const feat=`<button type="button" class="tkt feat" data-pop="${fa}|${fb}" data-cursor="Buses"><span class="tk-pic"><img src="img/ttd-banner.webp" alt="" width="904" height="472" loading="lazy"><span class="tk-badge"><svg class="i"><use href="#i-temple"/></svg>Most travelled route</span></span><span class="tk-body"><span class="tk-top"><span>Daily · ${F.n} buses</span><span>${F.d} km · ~${F.dur}</span></span>${leg(fa,fb)}<span class="tk-note">Overnight sleepers reach Tirupati by dawn, in time for darshan.</span><span class="tk-perks"><span><svg class="i"><use href="#i-bed"/></svg>Sleeper &amp; seater</span><span><svg class="i"><use href="#i-live"/></svg>Live tracking</span><span><svg class="i"><use href="#i-snow"/></svg>A/C coaches</span><span><svg class="i"><use href="#i-temple"/></svg>Darshan help</span></span></span><span class="tk-cut" aria-hidden="true"></span><span class="tk-foot"><span><small>Fares from</small><b>${inr(cheapest(fa,fb))}</b></span><span class="tk-go">View buses <svg><use href="#arrow"/></svg></span></span></button>`;
-  const rest=POP.slice(1,7).map(([a,b])=>{const I=info(a,b);return `<button type="button" class="tkt" data-pop="${a}|${b}" data-cursor="Buses"><span class="tk-body"><span class="tk-top"><span>Daily · ${I.n} buses</span><span>~${I.dur}</span></span>${leg(a,b)}</span><span class="tk-cut" aria-hidden="true"></span><span class="tk-foot"><span><small>From</small><b>${inr(cheapest(a,b))}</b></span><span class="tk-go">View buses <svg><use href="#arrow"/></svg></span></span></button>`}).join("");
-  $("#routeList").innerHTML=feat+`<div class="tk-grid">${rest}</div>`;
+  const RT=POP.map(([a,b])=>{const d=km(a,b),h=d/52,dur=h<1?Math.round(h*60)+"m":Math.floor(h)+"h "+String(Math.round(h%1*60)).padStart(2,"0")+"m";return {a,b,d,dur,n:6+(hash(a+b)%5),fare:cheapest(a,b)}});
+  const cities=[...new Set(POP.flat())].filter(c=>CITY[c]),la=cities.map(c=>CITY[c][0]),lo=cities.map(c=>CITY[c][1]);
+  const pd=.8,mnA=Math.min(...la)-pd,mxA=Math.max(...la)+pd,mnO=Math.min(...lo)-pd*1.4,mxO=Math.max(...lo)+pd*1.4;
+  const W=560,H=Math.round(W*(mxA-mnA)/((mxO-mnO)*Math.cos(14*Math.PI/180)));
+  const P=c=>[(CITY[c][1]-mnO)/(mxO-mnO)*W,(mxA-CITY[c][0])/(mxA-mnA)*H];
+  const arc=(a,b)=>{const [x1,y1]=P(a),[x2,y2]=P(b),dx=x2-x1,dy=y2-y1,k=.2,f=v=>v.toFixed(1);return `M${f(x1)} ${f(y1)} Q${f((x1+x2)/2-dy*k)} ${f((y1+y2)/2+dx*k)} ${f(x2)} ${f(y2)}`};
+  const rows=RT.map((r,i)=>`<button type="button" class="rx-row" role="tab" data-ri="${i}" aria-selected="${i===0}"><span class="rx-n">${String(i+1).padStart(2,"0")}</span><span class="rx-c"><span class="rx-cc"><b>${r.a}</b><svg class="rx-ar" viewBox="0 0 24 24"><path d="M4 12h15m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${r.b}</b></span><small>${r.d} km · ~${r.dur} · ${r.n} buses daily</small></span><span class="rx-f"><small>from</small><b>${inr(r.fare)}</b></span></button>`).join("");
+  const net=RT.map(r=>`<path d="${arc(r.a,r.b)}"/>`).join("");
+  const dots=cities.map(c=>{const [x,y]=P(c),end=x>W*.62;return `<g class="rx-city" data-c="${c}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><circle class="rx-halo" r="12"/><circle class="rx-dot" r="4.2"/><text x="${end?-10:10}" y="4" text-anchor="${end?"end":"start"}">${c}</text></g>`}).join("");
+  $("#routeList").innerHTML=`<div class="rx">
+    <div class="rx-stage">
+      <div class="rx-map"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><pattern id="rxDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#DCCFD0"/></pattern><linearGradient id="rxGrad" x1="0" x2="1"><stop offset="0" stop-color="#B85C62"/><stop offset="1" stop-color="#D88C7E"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#rxDots)"/><g class="rx-net">${net}</g><g id="rxAct"></g><g class="rx-cities">${dots}</g></svg>
+        <span class="rx-chip"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-bus"/></svg>${RT.length} popular corridors</span></div>
+      <div class="rx-card" id="rxCard" aria-live="polite"></div>
+    </div>
+    <div class="rx-list" role="tablist" aria-label="Popular routes">${rows}</div>
+  </div>`;
+  const act=$("#rxAct"),card=$("#rxCard"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pick=i=>{const r=RT[i],d=arc(r.a,r.b),[x2,y2]=P(r.b),[x1,y1]=P(r.a);
+    $$(".rx-row").forEach(x=>x.setAttribute("aria-selected",+x.dataset.ri===i));
+    $$(".rx-city").forEach(g=>g.classList.toggle("on",g.dataset.c===r.a||g.dataset.c===r.b));
+    act.innerHTML=`<path class="rx-arc" d="${d}" pathLength="1"/><circle class="rx-pulse" cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="9"/><circle class="rx-pulse a" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="9"/><g class="rx-bus"><circle r="15" fill="#fff"/><circle r="15" fill="none" stroke="#B85C62" stroke-width="1.5" opacity=".35"/><use href="#ni-bus" x="-10" y="-10" width="20" height="20"/>${rm?"":`<animateMotion dur="1.8s" begin="indefinite" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".45 0 .2 1" path="${d}"/>`}</g>`;
+    const bus=act.querySelector(".rx-bus");if(rm||!bus.querySelector("animateMotion"))bus.setAttribute("transform",`translate(${x2.toFixed(1)} ${y2.toFixed(1)})`);else try{bus.querySelector("animateMotion").beginElement()}catch(e){bus.setAttribute("transform",`translate(${x2.toFixed(1)} ${y2.toFixed(1)})`)}
+    card.innerHTML=`<div class="rx-in"><div class="rx-top"><span class="rx-tag">Route ${String(i+1).padStart(2,"0")} / ${String(RT.length).padStart(2,"0")}</span><span>Daily · ${r.n} buses</span></div>
+      <div class="rx-codes"><div><b>${code(r.a)}</b><small>${r.a}</small></div><div class="rx-mid"><span>${r.d} km</span><i></i><span>~${r.dur}</span></div><div class="r"><b>${code(r.b)}</b><small>${r.b}</small></div></div>
+      <div class="rx-foot"><div><small>Fares from</small><b>${inr(r.fare)}</b></div><button type="button" class="btn c rx-go" data-pop="${r.a}|${r.b}" data-cursor="Buses">View buses <svg><use href="#arrow"/></svg></button></div></div>`};
+  let cur=0,auto=null,touched=false;pick(0);
+  $$(".rx-row").forEach(x=>x.addEventListener("click",()=>{touched=true;clearInterval(auto);cur=+x.dataset.ri;pick(cur)}));
+  const rx=$(".rx");["pointerenter","focusin","touchstart"].forEach(t=>rx.addEventListener(t,()=>{clearInterval(auto);auto=null},{passive:true}));
+  rx.addEventListener("pointerleave",()=>{if(!touched&&!rm&&!auto)auto=setInterval(()=>{cur=(cur+1)%RT.length;pick(cur)},5200)});
+  if(!rm&&"IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!touched&&!auto)auto=setInterval(()=>{cur=(cur+1)%RT.length;pick(cur)},5200);else if(!e.isIntersecting){clearInterval(auto);auto=null}}),{threshold:.35}).observe(rx);
   $("#fDirRoutes").innerHTML=POP.map(([a,b])=>`<button class="fl" data-pop="${a}|${b}">${a} to ${b} bus</button>`).join("");
   $("#fDirCities").innerHTML=["Bengaluru","Hyderabad","Chennai","Tirupati","Vijayawada","Mysuru"].filter(c=>CITY[c]).map(c=>`<button class="fl" data-from="${c}">Buses from ${c}</button>`).join("");
   $("#fRoutes").innerHTML=POP.slice(0,5).map(([a,b])=>`<li><button class="fl" data-pop="${a}|${b}">${a} → ${b}</button></li>`).join("");
