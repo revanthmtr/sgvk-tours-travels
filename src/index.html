@@ -2015,6 +2015,12 @@ header nav#mainNav a{padding:7px 20px 7px 7px}
 .nind{transform:none}
 .nind.jump{transition:none!important}
 header nav#mainNav a{transition:color .35s ease .08s}
+/* navbar v6: the menu stretches across the space between the logo and the buttons */
+@media (min-width:1101px){
+  header nav#mainNav{flex:1 1 auto;max-width:860px;margin:0 clamp(12px,2vw,40px)!important;justify-content:space-between;gap:4px!important}
+  header nav#mainNav a{flex:1 1 0;justify-content:center;padding:7px 14px 7px 7px}
+  .hdesk{margin-left:0}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
