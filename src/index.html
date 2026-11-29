@@ -2042,6 +2042,25 @@ header nav#mainNav a.cur:hover svg.ni{box-shadow:0 8px 16px -8px rgba(0,0,0,.35)
 .st-t:hover .ic{transform:translateY(-3px) scale(1.05)}
 @keyframes navPop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:none}}
 header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
+/* ---------- navbar v8 (desktop): a floating frosted-glass bar over the hero ---------- */
+@media (min-width:1101px){
+  header,header.scrolled{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0;padding-top:12px;margin-bottom:-84px;pointer-events:none}
+  header::after{display:none}
+  header .wrap,header.scrolled .wrap{pointer-events:auto;height:72px;max-width:min(1400px,calc(100% - 40px));margin:0 auto;padding:0 10px 0 22px!important;border-radius:24px;
+    background:linear-gradient(180deg,rgba(255,255,255,.80),rgba(255,255,255,.68));
+    backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);
+    box-shadow:0 24px 60px -34px rgba(20,22,27,.55),0 2px 6px -2px rgba(20,22,27,.08),inset 0 0 0 1px rgba(255,255,255,.75),inset 0 1px 0 rgba(255,255,255,.95);
+    transition:background .45s ease,box-shadow .45s ease,height .45s cubic-bezier(.22,1,.36,1)}
+  header.scrolled .wrap{height:66px;background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.86));box-shadow:0 22px 50px -30px rgba(20,22,27,.5),inset 0 0 0 1px rgba(38,42,49,.07)}
+  header nav#mainNav{background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),inset 0 -1px 0 rgba(38,42,49,.05)}
+  .hdesk{background:rgba(255,255,255,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85)}
+  /* the hero now runs up behind the bar: give its content the same room as before */
+  .hero{min-height:calc(max(51.9vw,720px) + 84px)}
+  .hero-in.wrap{padding-top:calc(6.7vw + 84px)}
+  /* pages and sections that sit directly under the bar keep clear of it */
+  body:is(.page-results,.page-ttd,.page-account,.page-tours) header{margin-bottom:0}
+  section{scroll-margin-top:100px}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
