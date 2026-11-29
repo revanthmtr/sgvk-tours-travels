@@ -2061,6 +2061,19 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
   body:is(.page-results,.page-ttd,.page-account,.page-tours) header{margin-bottom:0}
   section{scroll-margin-top:100px}
 }
+/* over the hero: one seamless glass bar (options sit straight on it). Past the hero: the separate pill returns. */
+@media (min-width:1101px){
+  header nav#mainNav,.hdesk{transition:background .5s ease,box-shadow .5s ease}
+  header:not(.past) nav#mainNav{background:transparent;box-shadow:none}
+  header:not(.past) .hdesk{background:transparent;box-shadow:none}
+  header:not(.past) .hdesk:hover{background:rgba(255,255,255,.55)}
+  header:not(.past) nav#mainNav a:not(.cur):hover{background:rgba(255,255,255,.45)}
+  header nav#mainNav a{border-radius:999px;transition:color .35s ease,background .3s ease}
+}
+@media (min-width:1101px){
+  header.past nav#mainNav{background:#fff;box-shadow:inset 0 0 0 1px var(--line),0 10px 24px -18px rgba(38,42,49,.45)}
+  header.past .hdesk{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3624,7 +3637,7 @@ function navUnlock(){if(!NAVLOCK)return;NAVLOCK=null;clearTimeout(navLockT);clea
 function onScroll(){const y=scrollY;if(NAVLOCK){clearTimeout(navLockT);navLockT=setTimeout(navUnlock,180)}
   if(!reduce&&y<innerHeight*1.2)$("#heroBg").style.transform=`translateY(${y*.22}px)`;
   let cs="top";if(document.body.classList.contains("page-results"))cs="top";else if(document.body.classList.contains("page-ttd"))cs="darshan";else if(document.body.classList.contains("page-account"))cs="account";else if(document.body.classList.contains("page-tours"))cs="packages";else for(const id of["packages","cabs","darshan","amenities","bookings"]){const el=document.getElementById(id);if(el.offsetParent&&el.getBoundingClientRect().top<=innerHeight*.4)cs=id}
-  if(NAVLOCK)cs=NAVLOCK;$$("[data-sec]").forEach(a=>a.classList.toggle("cur",a.dataset.sec===cs));placeInd();$("#hdr").classList.toggle("scrolled",y>8);document.body.classList.toggle("tb-on",y>140||document.body.classList.contains("page-results")||document.body.classList.contains("page-ttd")||document.body.classList.contains("page-account")||document.body.classList.contains("page-tours"));
+  if(NAVLOCK)cs=NAVLOCK;$$("[data-sec]").forEach(a=>a.classList.toggle("cur",a.dataset.sec===cs));placeInd();$("#hdr").classList.toggle("scrolled",y>8);$("#hdr").classList.toggle("past",y>innerHeight*.55||/page-(results|ttd|account|tours)/.test(document.body.className));document.body.classList.toggle("tb-on",y>140||document.body.classList.contains("page-results")||document.body.classList.contains("page-ttd")||document.body.classList.contains("page-account")||document.body.classList.contains("page-tours"));
   $("#totop").classList.toggle("show",y>innerHeight*1.2)}
 addEventListener("scroll",onScroll,{passive:true});
 $("#modify").onclick=()=>{setTab("bus");showHome("#search");$("#bTo").focus({preventScroll:true})};
