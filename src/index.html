@@ -1979,6 +1979,21 @@ header nav#mainNav a.cur svg.i{color:var(--nc);background:#fff}
   .tabbar a.cur::before{content:"";position:absolute;top:-6px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--nc,var(--ink))}
 }
 @media (min-width:1101px) and (max-width:1240px){header nav#mainNav a svg.i{display:block;width:26px;height:26px;padding:5px}header nav#mainNav a{padding:5px 12px 5px 5px!important;font-size:14.5px}}
+/* ---------- navbar v3: serif labels, liquid indicator, scroll-progress strip ---------- */
+header nav#mainNav a{font-family:var(--f-serif);font-size:19px;font-weight:700;letter-spacing:.005em;line-height:1}
+header nav#mainNav a.cur{font-style:italic}
+@media (min-width:1101px) and (max-width:1240px){header nav#mainNav a{font-size:17.5px}}
+.nind{width:auto!important;transform:none!important;left:0;right:100%;transition:left .55s var(--ease),right .55s var(--ease),opacity .3s,background .45s,box-shadow .45s}
+.nind.to-r{transition:right .38s cubic-bezier(.3,.9,.3,1),left .7s cubic-bezier(.6,0,.2,1) .06s,opacity .3s,background .45s,box-shadow .45s}
+.nind.to-l{transition:left .38s cubic-bezier(.3,.9,.3,1),right .7s cubic-bezier(.6,0,.2,1) .06s,opacity .3s,background .45s,box-shadow .45s}
+.nind::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(120deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 70%);background-size:250% 100%;background-position:120% 0;animation:nindShine 3.6s ease-in-out infinite}
+@keyframes nindShine{0%,55%{background-position:120% 0}100%{background-position:-120% 0}}
+header nav#mainNav a.pop svg.i{animation:navPop .6s var(--ease)}
+@keyframes navPop{0%{transform:scale(.6) rotate(-20deg)}60%{transform:scale(1.18) rotate(6deg)}100%{transform:none}}
+/* the colour strip doubles as a reading-progress bar */
+header::before{opacity:.18}
+.hprog{position:absolute;left:0;right:0;top:0;height:3px;z-index:1;clip-path:inset(0 calc((1 - var(--p,0)) * 100%) 0 0);background:linear-gradient(90deg,var(--c-bus) 0 25%,var(--c-tour) 25% 50%,var(--c-cab) 50% 75%,var(--c-ttd) 75% 100%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.nind::after,header nav#mainNav a.pop svg.i{animation:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2031,6 +2046,7 @@ header nav#mainNav a.cur svg.i{color:var(--nc);background:#fff}
 <header id="hdr">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="SGVK Tours and Travels, home"><img class="lgimg" src="img/sgvk-logo.webp" alt="SGVK Tours and Travels" width="510" height="128" fetchpriority="high" decoding="async"></a>
+    <span class="hprog" id="hProg" aria-hidden="true"></span>
     <nav aria-label="Sections" id="mainNav">
       <span class="nind" id="navInd" aria-hidden="true"></span>
       <a href="#top" data-sec="top"><svg class="i"><use href="#i-bus"/></svg>Buses</a>
@@ -3507,13 +3523,17 @@ let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("sh
 /* ---------- motion ---------- */
 let lastY=0;
 function placeInd(){const n=$("#mainNav"),ind=$("#navInd"),a=n&&n.querySelector("a.cur");if(!ind)return;
-  if(!a||!a.offsetWidth){ind.classList.remove("on");return}ind.classList.add("on");ind.style.width=a.offsetWidth+"px";ind.style.transform=`translateX(${a.offsetLeft}px)`}
+  if(!a||!a.offsetWidth){ind.classList.remove("on");return}
+  /* liquid pill: the leading edge races ahead, the trailing edge catches up */
+  const L=a.offsetLeft,R=n.clientWidth-L-a.offsetWidth,was=ind.dataset.l===undefined?null:+ind.dataset.l;
+  if(was!==null&&L!==was){ind.classList.toggle("to-r",L>was);ind.classList.toggle("to-l",L<was);if(placeInd.last!==a){a.classList.remove("pop");void a.offsetWidth;a.classList.add("pop")}}
+  placeInd.last=a;ind.dataset.l=L;ind.style.left=L+"px";ind.style.right=R+"px";ind.classList.add("on")}
 addEventListener("resize",()=>requestAnimationFrame(placeInd));
 try{document.fonts.ready.then(()=>requestAnimationFrame(placeInd))}catch(e){}
 function onScroll(){const y=scrollY;
   if(!reduce&&y<innerHeight*1.2)$("#heroBg").style.transform=`translateY(${y*.22}px)`;
   let cs="top";if(document.body.classList.contains("page-results"))cs="top";else if(document.body.classList.contains("page-ttd"))cs="darshan";else if(document.body.classList.contains("page-account"))cs="account";else if(document.body.classList.contains("page-tours"))cs="packages";else for(const id of["packages","cabs","darshan","amenities","bookings"]){const el=document.getElementById(id);if(el.offsetParent&&el.getBoundingClientRect().top<=innerHeight*.4)cs=id}
-  $$("[data-sec]").forEach(a=>a.classList.toggle("cur",a.dataset.sec===cs));placeInd();$("#hdr").classList.toggle("scrolled",y>8);document.body.classList.toggle("tb-on",y>140||document.body.classList.contains("page-results")||document.body.classList.contains("page-ttd")||document.body.classList.contains("page-account")||document.body.classList.contains("page-tours"));
+  $$("[data-sec]").forEach(a=>a.classList.toggle("cur",a.dataset.sec===cs));placeInd();$("#hdr").classList.toggle("scrolled",y>8);{const H=document.documentElement.scrollHeight-innerHeight;$("#hProg").style.setProperty("--p",H>0?Math.min(1,y/H):0)}document.body.classList.toggle("tb-on",y>140||document.body.classList.contains("page-results")||document.body.classList.contains("page-ttd")||document.body.classList.contains("page-account")||document.body.classList.contains("page-tours"));
   $("#totop").classList.toggle("show",y>innerHeight*1.2)}
 addEventListener("scroll",onScroll,{passive:true});
 $("#modify").onclick=()=>{setTab("bus");showHome("#search");$("#bTo").focus({preventScroll:true})};
