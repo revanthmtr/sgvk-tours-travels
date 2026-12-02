@@ -11,8 +11,8 @@
 </head>
 <body>
 <link rel="preload" as="image" href="img/coach6-bus.webp" type="image/webp" media="(max-width:640px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/coach6-md.webp" type="image/webp" media="(min-width:641px) and (max-width:1200px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/coach6-lg.webp" type="image/webp" media="(min-width:1201px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero2-md.webp" type="image/webp" media="(min-width:641px) and (max-width:1200px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero2-lg.webp" type="image/webp" media="(min-width:1201px)" fetchpriority="high">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,7 +100,7 @@ header nav a.cur::after{transform:none}
 
 /* hero */
 .hero{position:relative;overflow:hidden;min-height:clamp(620px,52vw,880px);display:flex;flex-direction:column;color:#121212;background:#C9B9A6}
-.hero-bg{position:absolute;inset:-5% 0 0;background:url("img/coach6-lg.webp") 40% 60%/cover no-repeat;animation:settle 1.6s var(--ease) both;backface-visibility:hidden}
+.hero-bg{position:absolute;inset:-5% 0 0;background:url("img/hero2-lg.webp") 40% 60%/cover no-repeat;animation:settle 1.6s var(--ease) both;backface-visibility:hidden}
 @keyframes settle{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(38% 42% at 14% 52%,rgba(244,247,250,.72),rgba(244,247,250,0) 100%),linear-gradient(90deg,rgba(244,247,250,.62) 0%,rgba(244,247,250,.3) 26%,rgba(244,247,250,0) 42%);pointer-events:none}
 .hero-in{position:relative;z-index:2;width:100%;flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:center;padding-block:clamp(44px,4.5vw,72px) clamp(44px,4.5vw,72px)}
@@ -746,7 +746,7 @@ footer p{font-size:13.5px;max-width:42ch;margin:14px 0 0}
 .totop{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:18;width:48px;height:48px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line),0 12px 24px -14px rgba(15,27,45,.5);display:grid;place-items:center;color:var(--navy);opacity:0;pointer-events:none;transform:translateY(10px);transition:.4s var(--ease)}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 
-@media (max-width:1200px){.hero-bg{background-image:url("img/coach6-md.webp")}}
+@media (max-width:1200px){.hero-bg{background-image:url("img/hero2-md.webp")}}
 /* below-the-fold sections render only when scrolled near */
 #offers,#routes,#cabs,#darshan,#ttdguide,#amenities,#gallery,#contact,#bookings,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
 @media (max-width:1100px){
@@ -798,7 +798,7 @@ footer p{font-size:13.5px;max-width:42ch;margin:14px 0 0}
 }
 @media (max-width:640px){
   .hero{min-height:auto}
-  .hero-bg{background-image:url("img/coach6-sm.webp");background-position:50% 60%}
+  .hero-bg{background-image:url("img/hero2-sm.webp");background-position:50% 60%}
   .tabbar{backdrop-filter:none;-webkit-backdrop-filter:none}
   .tabbar{background:#fff}
   .in,.coupon .in{font-size:16px}
