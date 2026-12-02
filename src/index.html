@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SGVK Tours and Travels · Bus tickets, cabs and TTD enquiries</title>
+<title>VK Logistics · Bus tickets, cabs and TTD enquiries</title>
 <meta name="description" content="Book bus tickets, send cab enquiries and get help with TTD darshan, seva and accommodation across South India.">
 <meta name="theme-color" content="#0F1B2D">
-<link rel="icon" type="image/webp" href="img/sgvk-logo.webp">
+<link rel="icon" type="image/png" href="img/vk-icon.png">
+<link rel="apple-touch-icon" href="img/vk-icon.png">
 </head>
 <body>
 <link rel="preload" as="image" href="img/coach6-bus.webp" type="image/webp" media="(max-width:640px)" fetchpriority="high">
@@ -1092,7 +1093,7 @@ body{font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;lett
   #cbForm .btn.c{margin-top:10px;min-height:54px}
   #cbForm .nopay{margin-top:12px}
 }
-/* SGVK Tours and Travels logo: road-and-sun mark + geometric wordmark with a gold V */
+/* VK Logistics logo: road-and-sun mark + geometric wordmark with a gold V */
 .logo .mk{width:auto;height:44px;flex:none;transition:transform .6s var(--ease)}
 .logo:hover .mk{transform:translateX(2px) rotate(-4deg)}
 .lw.sg{font-family:"Montserrat",var(--f-sans);font-weight:700;font-size:inherit;letter-spacing:0}
@@ -1709,7 +1710,7 @@ body.page-account #account{display:block;animation:pagein .5s var(--ease)}
   .st-t{padding:14px 8px 12px;box-shadow:inset 0 0 0 1px #E7E7EB,0 10px 22px -18px rgba(15,27,45,.6)}
 }
 @media (max-width:640px){.st-cta-t{font-size:0}.st-cta-t::after{content:"Open";font-size:12px}}
-/* ---------- Explore SGVK: navy band under the hero ---------- */
+/* ---------- Explore VK Logistics: navy band under the hero ---------- */
 .svc-tiles{position:relative;background:radial-gradient(60% 120% at 100% 0%,rgba(201,166,107,.28),rgba(201,166,107,0) 60%),radial-gradient(50% 90% at 0% 100%,rgba(42,74,120,.55),rgba(42,74,120,0) 70%),var(--navy);padding-block:44px 48px}
 .svc-tiles .wrap.st-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:22px}
 .svc-tiles .eb4{color:var(--champ)}
@@ -1761,7 +1762,7 @@ section[data-home]:not(.band)+section[data-home]:not(.band){border-top:1px solid
 .offer.o1 .code{color:var(--c-bus)}.offer.o2 .code{color:var(--c-cab)}.offer.o3 .code{color:#9A6B1E}
 .offer::after{border-color:rgba(0,0,0,.06)}
 .offer a,.offer button:not(.code){color:inherit}
-/* Explore SGVK: white band, each card in its service colour */
+/* Explore VK Logistics: white band, each card in its service colour */
 .svc-tiles{background:#fff;border-bottom:1px solid var(--line)}
 .svc-tiles .eb4{color:var(--c-bus)}
 .st-head > b{color:var(--ink)}
@@ -1806,7 +1807,7 @@ footer [style*="color"],footer small{color:var(--muted)}
 .tp-cats button{color:#fff;background:rgba(255,255,255,.14)}
 .tp-cats button[aria-pressed="true"]{background:#fff;color:#5A4D8C}
 .rhero .btn.c{background:#fff;color:#8E3F47}.rhero .btn.c svg.i{color:#8E3F47}
-/* ---------- SGVK Travel Desk: concierge-style contact launcher ---------- */
+/* ---------- VK Travel Desk: concierge-style contact launcher ---------- */
 .cdesk{position:fixed;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:24;display:flex;flex-direction:column;align-items:flex-end;gap:12px;animation:cdIn .7s var(--ease) .6s both}
 @keyframes cdIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .totop{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -2029,7 +2030,7 @@ header nav#mainNav a:hover svg.ni{transform:translateY(-2px) scale(1.06) rotate(
 @media (min-width:1101px) and (max-width:1240px){header nav#mainNav a svg.ni{width:32px;height:32px;padding:4px}}
 svg.ni{stroke:none}
 @media (max-width:1100px){.tabbar a svg.ni{width:28px;height:28px}}
-/* Explore SGVK: illustrated icons on a white tile */
+/* Explore VK Logistics: illustrated icons on a white tile */
 .st-t .ic{background:#fff;box-shadow:0 12px 22px -14px var(--sc),inset 0 0 0 1px rgba(0,0,0,.05);transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
 .st-t .ic svg.ni{width:36px;height:36px;color:inherit}
 .st-t:hover .ic{transform:translateY(-3px) rotate(-5deg) scale(1.06);box-shadow:0 18px 28px -14px var(--sc),inset 0 0 0 1px rgba(0,0,0,.05)}
@@ -2209,6 +2210,14 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
   .js-go{min-height:48px;padding:0 18px}
 }
 @media (prefers-reduced-motion:reduce){.js-in,.js-fill,.js-bus,.rx-row[aria-selected="true"] .rx-bar{animation:none}.js-bus{left:calc(100% - 54px)}}
+/* VK Logistics logo: wide lockup in the header, stacked logo in the footer */
+header .logo .lgimg{height:44px!important;width:auto;filter:none!important;border-radius:0;box-shadow:none}
+header.scrolled .logo .lgimg{height:40px!important}
+@media (max-width:1240px){header .logo .lgimg{height:36px!important}}
+@media (max-width:1100px){header .logo .lgimg{height:38px!important}}
+@media (max-width:640px){header .logo .lgimg{height:24px!important}header .hcta{padding-left:14px;padding-right:14px}header .wrap{gap:8px!important}}
+@media (max-width:360px){header .logo .lgimg{height:22px!important}}
+footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!important;padding:0!important;border-radius:0;box-shadow:none;filter:none!important}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2267,7 +2276,7 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
 
 <header id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="SGVK Tours and Travels, home"><img class="lgimg" src="img/sgvk-logo.webp" alt="SGVK Tours and Travels" width="510" height="128" fetchpriority="high" decoding="async"></a>
+    <a class="logo" href="#top" aria-label="VK Logistics, home"><img class="lgimg" src="img/vk-logo-h.webp" alt="VK Logistics" width="785" height="120" fetchpriority="high" decoding="async"></a>
     <nav aria-label="Sections" id="mainNav">
       <span class="nind" id="navInd" aria-hidden="true"></span>
       <a href="#top" data-sec="top"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-bus"/></svg>Buses</a>
@@ -2276,14 +2285,14 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
       <a href="#darshan" data-sec="darshan"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-temple"/></svg>TTD</a>
     </nav>
     <a class="hbk" href="#bookings" data-sec="bookings" aria-label="My bookings" id="acctBtn"><span class="av" id="acctAv" hidden></span><svg class="i" id="acctIco"><use href="#i-ticket"/></svg><span class="hbk-t">My bookings</span><span class="count" id="bkCount">0</span></a>
-    <button class="hdesk" type="button" id="hDesk" aria-label="Open the SGVK travel desk"><span class="hd-ic"><svg class="i"><use href="#i-headset"/></svg><i></i></span><span class="hd-t"><small>Travel desk</small><b>Talk to us</b></span></button>
+    <button class="hdesk" type="button" id="hDesk" aria-label="Open the VK travel desk"><span class="hd-ic"><svg class="i"><use href="#i-headset"/></svg><i></i></span><span class="hd-t"><small>Travel desk</small><b>Talk to us</b></span></button>
     <a class="btn c sm hcta" href="#search" data-cursor="Search">Book a ride <svg><use href="#arrow"/></svg></a>
   </div>
 </header>
 
 <!-- HERO -->
 <div class="hero home" id="top">
-  <div class="hero-bg" id="heroBg" role="img" aria-label="A white SGVK coach at a hill-town bus terminal on a clear morning"></div>
+  <div class="hero-bg" id="heroBg" role="img" aria-label="A white VK coach at a hill-town bus terminal on a clear morning"></div>
   <div class="wrap hero-in">
     <div class="hero-copy">
       <span class="eyebrow">A divine journey awaits</span>
@@ -2325,7 +2334,7 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
 
   </div>
 </div>
-  <nav class="svc-tiles home" id="explore" aria-label="What we offer"><div class="wrap st-head"><span class="eb4">Explore SGVK</span><b>Everything for your journey, <em>one tap away</em></b><span class="st-sub">Tap a card to open</span></div><div class="wrap">
+  <nav class="svc-tiles home" id="explore" aria-label="What we offer"><div class="wrap st-head"><span class="eb4">Explore VK Logistics</span><b>Everything for your journey, <em>one tap away</em></b><span class="st-sub">Tap a card to open</span></div><div class="wrap">
     <a href="#search" data-tab="bus" class="st-t"><span class="ic"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-bus"/></svg></span><span class="st-go" aria-hidden="true"><svg><use href="#arrow"/></svg></span><b>Bus tickets</b><small>Pick your seat</small><span class="st-cta"><span class="st-cta-t">Explore</span><svg><use href="#arrow"/></svg></span></a>
     <a href="#packages" class="st-t"><span class="ic"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-tour"/></svg></span><span class="st-go" aria-hidden="true"><svg><use href="#arrow"/></svg></span><b>Tour packages</b><small id="stTours">Tirupati &amp; more</small><span class="st-cta"><span class="st-cta-t">Explore</span><svg><use href="#arrow"/></svg></span></a>
     <a href="#cabs" class="st-t"><span class="ic"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-cab"/></svg></span><span class="st-go" aria-hidden="true"><svg><use href="#arrow"/></svg></span><b>Cabs</b><small>Send an enquiry</small><span class="st-cta"><span class="st-cta-t">Explore</span><svg><use href="#arrow"/></svg></span></a>
@@ -2462,7 +2471,7 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
     <div class="ttdp-in">
       <div class="ttdp-copy">
         <button type="button" class="link ttdback" id="ttdBack">← Back to home</button>
-        <span class="eb3">SGVK</span>
+        <span class="eb3">VK Logistics</span>
         <h1>TTD Tickets<br>Enquiry</h1>
         <p>Get assistance with TTD darshan tickets, seva bookings and accommodation for a smooth and peaceful visit to Tirumala.</p>
       </div>
@@ -2538,10 +2547,10 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
 <!-- CABS -->
 <section data-home id="cabs">
   <div class="cabx">
-    <div class="cabx-bg" role="img" aria-label="A white SGVK hatchback at a hilltop viewpoint above a lake and city"></div>
+    <div class="cabx-bg" role="img" aria-label="A white VK hatchback at a hilltop viewpoint above a lake and city"></div>
     <div class="wrap cabx-in">
       <div class="cabx-copy rv">
-        <span class="eb3">SGVK Cabs</span>
+        <span class="eb3">VK Logistics Cabs</span>
         <h2>Comfort<br>for Every Journey</h2>
         <p>Reliable cabs for temple visits, city travel and outstation destinations across South India.</p>
         <div class="feats"><div><svg class="i"><use href="#i-shield"/></svg>Verified<br>Drivers</div><div><svg class="i"><use href="#i-car"/></svg>Well-Maintained<br>Cars</div><div><svg class="i"><use href="#i-clock"/></svg>On-Time<br>Pickup</div><div><svg class="i"><use href="#i-map"/></svg>Wide<br>Coverage</div></div>
@@ -2580,7 +2589,7 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
   <div class="wrap">
     <div class="ttdban rv">
       <div class="ttdban-copy">
-        <span class="eb3">SGVK</span>
+        <span class="eb3">VK Logistics</span>
         <h2>TTD Tickets Enquiry</h2>
         <p>Get assistance with darshan tickets, sevas and accommodation for a smooth visit to Tirumala.</p>
         <div class="tfeats">
@@ -2701,9 +2710,9 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
 <section data-home id="contact" class="absec">
   <div class="wrap ab-wrap">
     <div class="ab-copy">
-      <span class="eb3">About SGVK</span>
+      <span class="eb3">About VK Logistics</span>
       <h2>Pilgrim travel, <span class="serif">done with care</span></h2>
-      <p>SGVK Tours and Travels runs bus, cab and temple tours across South India, with a special focus on Tirupati and Tirumala. We look after the details that make a pilgrimage calm: punctual departures, clean buses, darshan guidance and a coordinator you can call.</p>
+      <p>VK Logistics runs bus, cab and temple tours across South India, with a special focus on Tirupati and Tirumala. We look after the details that make a pilgrimage calm: punctual departures, clean buses, darshan guidance and a coordinator you can call.</p>
       <ul class="ab-points"><li><svg class="i"><use href="#i-shield"/></svg>Safety and hygiene on every trip</li><li><svg class="i"><use href="#i-ticket"/></svg>Clear prices, no hidden charges</li><li><svg class="i"><use href="#i-headset"/></svg>Real people on the phone, in your language</li></ul>
       <div class="ab-contact" id="abContact"></div>
     </div>
@@ -2751,7 +2760,7 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <div><a class="logo" href="#top" aria-label="SGVK Tours and Travels, home"><img class="lgimg" src="img/sgvk-logo.webp" alt="SGVK Tours and Travels" width="510" height="128" decoding="async"></a><p>Premium bus and cab travel across South India, with temple darshan booking for pilgrims.</p></div>
+      <div><a class="logo flogo" href="#top" aria-label="VK Logistics, home"><img class="lgimg" src="img/vk-logo.webp" alt="VK Logistics — vklogistics.com" width="385" height="240" decoding="async"></a><p>Premium bus and cab travel across South India, with temple darshan booking for pilgrims.</p></div>
       <div><h5>Book</h5><ul><li><button class="fl" data-tab="bus">Bus tickets</button></li><li><button class="fl" data-tab="cab">Cabs</button></li><li><button class="fl" data-tab="drs">Temple darshan</button></li></ul></div>
       <div><h5>Popular routes</h5><ul id="fRoutes"></ul></div>
       <div><h5>Support</h5><ul><li><a class="fl" href="#packages">Tour packages</a></li><li><a class="fl" href="#ttdguide">TTD rules &amp; tips</a></li><li><a class="fl" href="#contact">Contact us</a></li><li><a class="fl" href="#faq">FAQs</a></li><li><a class="fl" href="#bookings">My bookings</a></li><li><a class="fl" href="#ttd">TTD enquiry</a></li></ul></div>
@@ -2761,7 +2770,7 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
       <div><h5>Buses from popular cities</h5><div class="flinks" id="fDirCities"></div></div>
     </div>
     <div class="big" aria-hidden="true">Go <span class="serif">further.</span></div>
-    <div class="legal"><span>© SGVK Tours and Travels. Fares and schedules shown are samples.</span><span>Darshan tickets are issued only by Tirumala Tirupati Devasthanams; SGVK is not affiliated with TTD.</span></div>
+    <div class="legal"><span>© VK Logistics. Fares and schedules shown are samples.</span><span>Darshan tickets are issued only by Tirumala Tirupati Devasthanams; VK Logistics is not affiliated with TTD.</span></div>
   </div>
 </footer>
 
@@ -2777,13 +2786,13 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
   <button class="cd-hint" type="button" id="cdHint" tabindex="-1" aria-hidden="true">Need help planning? <b>We're online</b></button>
   <button class="cd-fab" type="button" id="cdFab" aria-expanded="false" aria-controls="cdPanel">
     <span class="cd-av"><svg class="i"><use href="#i-headset"/></svg><i></i></span>
-    <span class="cd-tx"><small>SGVK Travel Desk</small><b>Talk to us</b></span>
+    <span class="cd-tx"><small>VK Travel Desk</small><b>Talk to us</b></span>
     <svg class="i cd-x"><use href="#i-x"/></svg>
   </button>
-  <div class="cd-panel" id="cdPanel" role="dialog" aria-label="Contact SGVK">
+  <div class="cd-panel" id="cdPanel" role="dialog" aria-label="Contact VK Logistics">
     <div class="cd-head">
       <span class="cd-av"><svg class="i"><use href="#i-headset"/></svg><i></i></span>
-      <div><b>SGVK Travel Desk</b><small><i></i> Online now · replies in minutes</small></div>
+      <div><b>VK Travel Desk</b><small><i></i> Online now · replies in minutes</small></div>
       <button class="cd-close" type="button" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
     <p class="cd-lead">Bus seats, cabs, tour packages or TTD darshan: talk to a real person on our team.</p>
@@ -2882,7 +2891,7 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
     <form class="lg-step" data-ls="1" id="lgPhoneForm" novalidate>
       <label class="fld" for="lgPhone"><span>WhatsApp number</span><span class="lg-tel"><b>+91</b><input class="in" id="lgPhone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit mobile number"></span><small class="fe" aria-live="polite"></small></label>
       <button type="submit" class="btn lg-go" id="lgSend"><svg class="i"><use href="#i-wa"/></svg>Send OTP on WhatsApp</button>
-      <p class="lg-fine">By continuing you agree to receive booking updates from SGVK Tours and Travels on WhatsApp.</p>
+      <p class="lg-fine">By continuing you agree to receive booking updates from VK Logistics on WhatsApp.</p>
     </form>
     <form class="lg-step" data-ls="2" id="lgOtpForm" novalidate hidden>
       <p class="lg-sent">Code sent to <b id="lgTo">—</b> <button type="button" class="link" id="lgChange">Change</button></p>
@@ -3047,11 +3056,11 @@ const opts=(list,sel)=>list.map(n=>`<option${n===sel?" selected":""}>${n}</optio
 
 /* ---------- buses ---------- */
 const TYPES=[
-  {id:"vsl",line:"SGVK Signature",model:"Volvo 9600 Multi-Axle",kind:"AC Sleeper (2+1)",ac:1,sl:1,rate:2.05,am:["Blanket","Water","Charging point","Reading light","Live tracking","CCTV"]},
-  {id:"asl",line:"SGVK Comfort",model:"Bharat Benz",kind:"AC Sleeper (2+1)",ac:1,sl:1,rate:1.78,am:["Blanket","Water","Charging point","Live tracking"]},
-  {id:"ase",line:"SGVK Express",model:"Volvo B11R",kind:"AC Seater (2+2)",ac:1,sl:0,rate:1.38,am:["Water","Charging point","Live tracking"]},
-  {id:"nsl",line:"SGVK Value",model:"Ashok Leyland",kind:"Non-AC Sleeper (2+1)",ac:0,sl:1,rate:1.22,am:["Water","Live tracking"]},
-  {id:"nse",line:"SGVK Value",model:"Eicher Skyline",kind:"Non-AC Seater (2+2)",ac:0,sl:0,rate:.94,am:["Live tracking"]}
+  {id:"vsl",line:"VK Signature",model:"Volvo 9600 Multi-Axle",kind:"AC Sleeper (2+1)",ac:1,sl:1,rate:2.05,am:["Blanket","Water","Charging point","Reading light","Live tracking","CCTV"]},
+  {id:"asl",line:"VK Comfort",model:"Bharat Benz",kind:"AC Sleeper (2+1)",ac:1,sl:1,rate:1.78,am:["Blanket","Water","Charging point","Live tracking"]},
+  {id:"ase",line:"VK Express",model:"Volvo B11R",kind:"AC Seater (2+2)",ac:1,sl:0,rate:1.38,am:["Water","Charging point","Live tracking"]},
+  {id:"nsl",line:"VK Value",model:"Ashok Leyland",kind:"Non-AC Sleeper (2+1)",ac:0,sl:1,rate:1.22,am:["Water","Live tracking"]},
+  {id:"nse",line:"VK Value",model:"Eicher Skyline",kind:"Non-AC Seater (2+2)",ac:0,sl:0,rate:.94,am:["Live tracking"]}
 ];
 function genBuses(from,to,date){
   const d=km(from,to), r=rng(hash(from+to+date)), n=6+Math.floor(r()*5), out=[];
@@ -3251,7 +3260,7 @@ $("#cbFrom").addEventListener("input",e=>{if(!placeMsg(e.target.value))fmark("cb
 $("#cbDate").addEventListener("input",e=>{if(e.target.value)fmark("cbDate","")});
 $("#cbForm").addEventListener("input",()=>{$("#cbErr").hidden=true});
 function cbCheck(){const e=[fmark("cbFrom",placeMsg($("#cbFrom").value)),fmark("cbDate",$("#cbDate").value?"":"Choose your journey date."),...contactErr("cName","cPhone")].filter(Boolean);return e}
-function cabText(r){return `SGVK cab enquiry ${r.ref}
+function cabText(r){return `VK Logistics cab enquiry ${r.ref}
 Route: ${r.from}${r.to?" → "+r.to:" (local)"}
 Date: ${r.date} · ${r.pax} passenger${r.pax>1?"s":""}
 Name: ${r.name} · Mobile: +91 ${r.phone}${r.notes?"\nNeeds: "+r.notes:""}`}
@@ -3423,7 +3432,7 @@ $("#tDate").min=iso(addDays(today,1));$("#tDate").max=iso(addDays(today,180));
 $("#ttdBack").onclick=()=>{try{if(history.state&&history.state.p==="ttd"){history.back();return}}catch(e){}showHome("#darshan")};
 $("#tType").addEventListener("change",e=>{if(e.target.value)fmark("tType","")});
 $("#ttdForm").addEventListener("input",()=>{$("#ttdErr").hidden=true});
-function ttdText(r){return `SGVK TTD enquiry ${r.ref}
+function ttdText(r){return `VK Logistics TTD enquiry ${r.ref}
 Type: ${r.darshan.join(", ")}
 Date: ${r.date||"Flexible"} · ${r.adults} devotee${r.adults>1?"s":""}${r.from?"\nCity: "+r.from:""}
 Name: ${r.name} · Mobile: +91 ${r.phone}${r.notes?"\nNeeds: "+r.notes:""}`}
@@ -3520,8 +3529,8 @@ let lgPhone="",lgT=null,lgBusy=false,lgAfter=null;
 function openLogin(after){if(ACC.mode==="off"){showHome("#bookings");return}lgAfter=after||null;lgStep(1);$("#lgPhone").value=lgPhone?ten(lgPhone):"";$("#lgOv").hidden=false;document.body.style.overflow="hidden";setTimeout(()=>$("#lgPhone").focus(),60)}
 function closeLogin(){$("#lgOv").hidden=true;document.body.style.overflow="";clearInterval(lgT)}
 function lgStep(k){$$(".lg-step").forEach(f=>f.hidden=+f.dataset.ls!==k);
-  $("#lgTitle").textContent=k===1?"Login or sign up":k===2?"Enter the code":"Welcome to SGVK";
-  $("#lgSub").textContent=k===1?"We'll send a one-time code to your WhatsApp.":k===2?"Check WhatsApp for a 6-digit code from SGVK.":"Tell us your name to finish setting up your account."}
+  $("#lgTitle").textContent=k===1?"Login or sign up":k===2?"Enter the code":"Welcome to VK Logistics";
+  $("#lgSub").textContent=k===1?"We'll send a one-time code to your WhatsApp.":k===2?"Check WhatsApp for a 6-digit code from VK Logistics.":"Tell us your name to finish setting up your account."}
 $("#lgClose").onclick=closeLogin;$("#lgOv").addEventListener("click",e=>{if(e.target.id==="lgOv")closeLogin()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#lgOv").hidden)closeLogin()});
 $("#lgPhone").addEventListener("input",e=>{const c=cleanPhone(e.target.value);if(c!==e.target.value)e.target.value=c;if(phoneOk(c))fmark("lgPhone","")});
@@ -3702,7 +3711,7 @@ $("#hotelList").innerHTML=[["Hotel Sunil Krishna","Ashok Nagar",705],["Hotel Eli
 /* TTD guide tabs */
 $(".tg-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tg]");if(!b)return;$$(".tg-tabs [data-tg]").forEach(x=>x.setAttribute("aria-selected",x===b));$$(".tg-pane").forEach(p=>p.hidden=p.dataset.tp!==b.dataset.tg)});
 /* gallery: only real photos of the fleet and trips */
-const GAL=[["img/coach6-bus.webp","SGVK coach at the bus terminal","fleet"],["img/cab10-lg.webp","SGVK cab at a hilltop viewpoint","fleet"],["img/ttd-banner.webp","Tirumala temple gopuram","trips"],["img/ttd-page.webp","Tirumala and the queue complex","trips"]];
+const GAL=[["img/coach6-bus.webp","VK coach at the bus terminal","fleet"],["img/cab10-lg.webp","VK cab at a hilltop viewpoint","fleet"],["img/ttd-banner.webp","Tirumala temple gopuram","trips"],["img/ttd-page.webp","Tirumala and the queue complex","trips"]];
 function renderGal(f){$("#glGrid").innerHTML=GAL.filter(g=>f==="all"||g[2]===f).map(([src,cap,,big])=>`<button type="button" class="${big?"gbig":""}" data-src="${src}" data-cap="${esc(cap)}"><img src="${src}" alt="${esc(cap)}" loading="lazy"><span>${esc(cap)}</span></button>`).join("")}
 renderGal("all");
 $(".gl-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-gl]");if(!b)return;$$(".gl-tabs [data-gl]").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGal(b.dataset.gl)});
