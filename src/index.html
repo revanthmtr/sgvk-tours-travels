@@ -2239,6 +2239,26 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 .fbrand .wm-vk{font-size:44px}
 .fbrand .wm-l{font-size:17px}
 .fbrand .wm-t{display:flex;font-size:10.5px}
+/* ---------- wordmark v2: interlocked VK monogram + italic name ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wm2{flex-direction:row;align-items:center;gap:10px;padding-left:14px}
+.wm-mono{position:relative;display:flex;align-items:baseline;font-family:var(--f-serif);font-weight:600;line-height:.8;font-size:44px;padding-right:2px}
+.wm-mono .v{color:var(--ink);font-style:normal;letter-spacing:-.02em}
+.wm-mono .k{margin-left:-.2em;font-style:italic;font-weight:600;background:linear-gradient(160deg,#D07C80 0%,#A8494F 55%,#7A323C 100%);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(.06em)}
+.wm-mono::after{content:"";position:absolute;left:4%;right:-2%;bottom:-6px;height:1px;background:linear-gradient(90deg,rgba(184,92,98,0),rgba(184,92,98,.8) 30%,rgba(184,92,98,.8) 70%,rgba(184,92,98,0))}
+.wm-col{display:flex;flex-direction:column;gap:5px;padding-left:10px;border-left:1px solid rgba(184,92,98,.35)}
+.wm-name{font-family:var(--f-serif);font-style:italic;font-weight:600;font-size:26px;line-height:.9;letter-spacing:.005em;color:var(--ink)}
+.wm-t2{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.wm-t2 i{width:14px;height:1px;background:var(--c-bus)}
+.brand:hover .wm-mono .k{filter:brightness(1.1)}
+@media (max-width:1240px){.wm-mono{font-size:38px}.wm-name{font-size:22px}.wm-t2{font-size:8px;letter-spacing:.2em}}
+@media (max-width:640px){.wm2{gap:6px;padding-left:7px}.wm-mono{font-size:27px}.wm-mono::after{bottom:-4px}.wm-col{padding-left:6px;gap:0}.wm-name{font-size:16px}.wm-t2{display:none}}
+@media (max-width:380px){.wm-mono{font-size:24px}.wm-name{font-size:14px}}
+.fbrand .wm2{padding-left:0;gap:14px}
+.fbrand .wm-mono{font-size:62px}
+.fbrand .wm-name{font-size:36px}
+.fbrand .wm-col{gap:8px;padding-left:14px}
+.fbrand .wm-t2{display:flex;font-size:10.5px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2297,7 +2317,7 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 
 <header id="hdr">
   <div class="wrap">
-    <a class="logo brand" href="#top" aria-label="VK Logistics, home"><img class="lgmark" src="img/vk-mark.webp" alt="" width="385" height="150" fetchpriority="high" decoding="async"><span class="wm"><span class="wm-row"><b class="wm-vk">VK</b><span class="wm-l">Logistics</span></span><small class="wm-t">Bus <i></i> Cabs <i></i> Temple tours</small></span></a>
+    <a class="logo brand" href="#top" aria-label="VK Logistics, home"><img class="lgmark" src="img/vk-mark.webp" alt="" width="385" height="150" fetchpriority="high" decoding="async"><span class="wm wm2"><b class="wm-mono" aria-hidden="true"><span class="v">V</span><span class="k">K</span></b><span class="wm-col"><span class="wm-name">Logistics</span><small class="wm-t2"><i></i>Bus · Cabs · Temple tours</small></span><span class="sr">VK Logistics</span></span></a>
     <nav aria-label="Sections" id="mainNav">
       <span class="nind" id="navInd" aria-hidden="true"></span>
       <a href="#top" data-sec="top"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-bus"/></svg>Buses</a>
@@ -2781,7 +2801,7 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <div><a class="logo brand fbrand" href="#top" aria-label="VK Logistics, home"><img class="lgmark" src="img/vk-mark.webp" alt="" width="385" height="150" decoding="async"><span class="wm"><span class="wm-row"><b class="wm-vk">VK</b><span class="wm-l">Logistics</span></span><small class="wm-t">Bus <i></i> Cabs <i></i> Temple tours</small></span></a><p>Premium bus and cab travel across South India, with temple darshan booking for pilgrims.</p></div>
+      <div><a class="logo brand fbrand" href="#top" aria-label="VK Logistics, home"><img class="lgmark" src="img/vk-mark.webp" alt="" width="385" height="150" decoding="async"><span class="wm wm2"><b class="wm-mono" aria-hidden="true"><span class="v">V</span><span class="k">K</span></b><span class="wm-col"><span class="wm-name">Logistics</span><small class="wm-t2"><i></i>Bus · Cabs · Temple tours</small></span><span class="sr">VK Logistics</span></span></a><p>Premium bus and cab travel across South India, with temple darshan booking for pilgrims.</p></div>
       <div><h5>Book</h5><ul><li><button class="fl" data-tab="bus">Bus tickets</button></li><li><button class="fl" data-tab="cab">Cabs</button></li><li><button class="fl" data-tab="drs">Temple darshan</button></li></ul></div>
       <div><h5>Popular routes</h5><ul id="fRoutes"></ul></div>
       <div><h5>Support</h5><ul><li><a class="fl" href="#packages">Tour packages</a></li><li><a class="fl" href="#ttdguide">TTD rules &amp; tips</a></li><li><a class="fl" href="#contact">Contact us</a></li><li><a class="fl" href="#faq">FAQs</a></li><li><a class="fl" href="#bookings">My bookings</a></li><li><a class="fl" href="#ttd">TTD enquiry</a></li></ul></div>
