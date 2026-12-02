@@ -2218,6 +2218,27 @@ header nav#mainNav a.pop svg.i{animation:navPop .4s cubic-bezier(.22,1,.36,1)}
 @media (max-width:640px){#hdr .logo .lgimg{height:24px!important}header .hcta{padding-left:14px;padding-right:14px}header .wrap{gap:8px!important}}
 @media (max-width:360px){#hdr .logo .lgimg{height:22px!important}}
 footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!important;padding:0!important;border-radius:0;box-shadow:none;filter:none!important}
+/* ---------- VK Logistics wordmark: the emblem stays as drawn; the name is typeset to match the site ---------- */
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand .lgmark{display:block;height:46px;width:auto;flex:none;transition:height .45s cubic-bezier(.22,1,.36,1)}
+.wm{display:flex;flex-direction:column;gap:5px;line-height:1;padding-left:12px;border-left:1px solid rgba(38,42,49,.14)}
+.wm-row{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.wm-vk{font-family:var(--f-serif);font-weight:700;font-size:31px;letter-spacing:.01em;line-height:.8;background:linear-gradient(135deg,#C96B70 0%,#A3474F 55%,#7E3540 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wm-l{font-family:var(--f-sans);font-weight:800;font-size:13.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink);transform:translateY(-2px)}
+.wm-t{display:flex;align-items:center;gap:7px;white-space:nowrap;font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.wm-t i{width:3px;height:3px;border-radius:50%;background:var(--c-bus);opacity:.7}
+.brand:hover .wm-vk{filter:brightness(1.08)}
+@media (min-width:1241px){#hdr.scrolled .brand .lgmark{height:40px}}
+@media (max-width:1240px){.brand{gap:10px}.brand .lgmark{height:38px}.wm{padding-left:10px}.wm-vk{font-size:27px}.wm-l{font-size:12px;letter-spacing:.3em}.wm-t{font-size:8.5px}}
+@media (max-width:640px){.brand{gap:7px;min-width:0}.brand .lgmark{height:24px}.wm{padding-left:7px;gap:3px}.wm-vk{font-size:20px}.wm-l{font-size:9px;letter-spacing:.2em;transform:translateY(-1px)}.wm-t{display:none}}
+@media (max-width:380px){.brand .lgmark{height:20px}.wm-vk{font-size:18px}.wm-l{font-size:8px;letter-spacing:.16em}header .hbk{width:36px;height:36px}}
+/* footer: emblem above, name below */
+.fbrand{flex-direction:column;align-items:flex-start;gap:12px}
+.fbrand .lgmark{height:86px}
+.fbrand .wm{border-left:0;padding-left:0;gap:8px}
+.fbrand .wm-vk{font-size:44px}
+.fbrand .wm-l{font-size:17px}
+.fbrand .wm-t{display:flex;font-size:10.5px}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2276,7 +2297,7 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 
 <header id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="VK Logistics, home"><img class="lgimg" src="img/vk-logo-h.webp?v=2" alt="VK Logistics" width="848" height="120" fetchpriority="high" decoding="async"></a>
+    <a class="logo brand" href="#top" aria-label="VK Logistics, home"><img class="lgmark" src="img/vk-mark.webp" alt="" width="385" height="150" fetchpriority="high" decoding="async"><span class="wm"><span class="wm-row"><b class="wm-vk">VK</b><span class="wm-l">Logistics</span></span><small class="wm-t">Bus <i></i> Cabs <i></i> Temple tours</small></span></a>
     <nav aria-label="Sections" id="mainNav">
       <span class="nind" id="navInd" aria-hidden="true"></span>
       <a href="#top" data-sec="top"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-bus"/></svg>Buses</a>
@@ -2760,7 +2781,7 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 <footer>
   <div class="wrap">
     <div class="fcols">
-      <div><a class="logo flogo" href="#top" aria-label="VK Logistics, home"><img class="lgimg" src="img/vk-logo.webp?v=2" alt="VK Logistics" width="455" height="240" decoding="async"></a><p>Premium bus and cab travel across South India, with temple darshan booking for pilgrims.</p></div>
+      <div><a class="logo brand fbrand" href="#top" aria-label="VK Logistics, home"><img class="lgmark" src="img/vk-mark.webp" alt="" width="385" height="150" decoding="async"><span class="wm"><span class="wm-row"><b class="wm-vk">VK</b><span class="wm-l">Logistics</span></span><small class="wm-t">Bus <i></i> Cabs <i></i> Temple tours</small></span></a><p>Premium bus and cab travel across South India, with temple darshan booking for pilgrims.</p></div>
       <div><h5>Book</h5><ul><li><button class="fl" data-tab="bus">Bus tickets</button></li><li><button class="fl" data-tab="cab">Cabs</button></li><li><button class="fl" data-tab="drs">Temple darshan</button></li></ul></div>
       <div><h5>Popular routes</h5><ul id="fRoutes"></ul></div>
       <div><h5>Support</h5><ul><li><a class="fl" href="#packages">Tour packages</a></li><li><a class="fl" href="#ttdguide">TTD rules &amp; tips</a></li><li><a class="fl" href="#contact">Contact us</a></li><li><a class="fl" href="#faq">FAQs</a></li><li><a class="fl" href="#bookings">My bookings</a></li><li><a class="fl" href="#ttd">TTD enquiry</a></li></ul></div>
