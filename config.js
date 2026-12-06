@@ -5,7 +5,7 @@ window.SGVK_CONFIG = {
   supabaseUrl: "",       // e.g. "https://abcdxyz.supabase.co"
   supabaseAnonKey: "",   // Project Settings → API → "anon public" key
   showTrips: false,      // "Your trips / My bookings" section — set true to show it again
-  demoLogin: false,      // keep false on the real site
+  demoLogin: true,       // preview accounts (saved on the visitor's device, code 123456) until Supabase keys are added above
 
   /* Contact details shown in the "About & contact" section. Leave a line empty to hide it. */
   phone: "",             // e.g. "+91 98765 43210"
