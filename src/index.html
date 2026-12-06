@@ -2387,6 +2387,112 @@ body.signed-in .mband h2.mb-inn{display:block}
 body.acc-off .mband{display:none}
 @media (max-width:900px){.mb-in{flex-direction:column;align-items:flex-start;gap:24px}.mb-acts{align-items:flex-start}}
 @media (max-width:640px){.mband{padding-block:44px}.mb-acts{width:100%;align-items:stretch;text-align:center}.mb-link{align-self:center}}
+/* ---------- account v2: personal dashboard ---------- */
+#account{background:linear-gradient(180deg,#FCFAF7 0,#fff 420px)}
+.acc2{display:grid;grid-template-columns:300px minmax(0,1fr);gap:34px;align-items:start}
+.acc-side{position:sticky;top:96px;display:flex;flex-direction:column;gap:14px}
+.as-card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:28px 22px 22px;border-radius:26px;color:#fff;background:radial-gradient(90% 70% at 100% 0%,rgba(255,255,255,.16),rgba(255,255,255,0) 60%),linear-gradient(150deg,#B85C62,#7E3540);box-shadow:0 30px 60px -36px rgba(126,53,64,.8)}
+.as-card .acc-av{width:76px;height:76px;font-size:32px;background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.as-card .acc-id h1{font-size:26px;margin:0 0 6px;color:#fff;white-space:normal}
+.as-card .acc-ph{justify-content:center;color:rgba(255,255,255,.88);font-size:13.5px}
+.as-since{display:block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.as-meter{width:100%;margin-top:6px;padding-top:14px;border-top:1px solid rgba(255,255,255,.18)}
+.as-mt{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.as-mt b{color:#fff}
+.as-bar{display:block;height:4px;margin-top:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}
+.as-bar i{display:block;height:100%;width:0;border-radius:4px;background:#fff;transition:width .8s cubic-bezier(.22,1,.36,1)}
+.acc2 .acc-tabs{flex-direction:column;gap:2px;margin:0;padding:8px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);overflow:visible}
+.acc2 .acc-tabs button{flex:none;justify-content:flex-start;gap:12px;padding:12px 14px;border-radius:14px;font-size:14.5px;font-weight:600;color:#4A515D;transition:background .25s,color .25s}
+.acc2 .acc-tabs button span{flex:1;text-align:left}
+.acc2 .acc-tabs button svg.i{width:18px;height:18px;color:#8A8F98}
+.acc2 .acc-tabs button em{font-style:normal;font-size:12px;font-weight:700;min-width:22px;padding:2px 7px;border-radius:999px;background:var(--t-bus);color:#9A4850;text-align:center}
+.acc2 .acc-tabs button em:empty{display:none}
+.acc2 .acc-tabs button:hover{background:#F7F5F2;color:var(--ink)}
+.acc2 .acc-tabs button[aria-selected="true"]{background:#1E2127;color:#fff;box-shadow:0 10px 20px -14px rgba(20,22,27,.8)}
+.acc2 .acc-tabs button[aria-selected="true"] svg.i{color:#fff}
+.acc2 .acc-out{display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:14px;font-weight:700;color:#9A4850!important;background:transparent!important;box-shadow:inset 0 0 0 1px rgba(154,72,80,.3);transition:background .25s}
+.acc2 .acc-out:hover{background:var(--t-bus)!important}
+.acc2 .acc-out svg.i{width:17px;height:17px;color:currentColor}
+.acc-body{min-width:0}
+.ap-h{margin:6px 0 20px}
+.ap-h h2,.ov-hi h2{margin:0;font-family:var(--f-serif);font-weight:500;font-size:clamp(30px,3vw,42px);line-height:1.08;letter-spacing:-.015em;color:#1E2127}
+.ap-h p,.ov-hi p{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.ov-hi{margin:6px 0 22px}
+.ov-hi h2 em{font-style:italic;color:#9A4850}
+.ov-eb{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--c-bus);margin-bottom:8px}
+.ov-eb::before{content:"";width:28px;height:1px;background:currentColor}
+.ov-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.ov-st{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px;border:0;border-radius:20px;cursor:pointer;font:inherit;text-align:left;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,transform .3s var(--ease)}
+.ov-st:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #1E2127}
+.ov-st b{font-family:var(--f-serif);font-weight:600;font-size:40px;line-height:1;color:#1E2127}
+.ov-st span{font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.ov-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;margin-bottom:18px}
+.ov-next,.ov-quick,.ov-todo,.hp-priv{padding:22px 22px 20px;border-radius:22px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.ov-next{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:radial-gradient(90% 80% at 100% 0%,#F6E6E4,rgba(246,230,228,0) 60%),#fff}
+.ov-k{font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--c-bus)}
+.ov-tk{display:flex;gap:16px;align-items:center}
+.ov-d{flex:none;width:64px;height:70px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1E2127;color:#fff}
+.ov-d b{font-family:var(--f-serif);font-size:30px;line-height:1}.ov-d small{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.ov-tk h3,.ov-none{margin:0;font-family:var(--f-serif);font-weight:500;font-size:24px;line-height:1.15}
+.ov-tk p,.ov-np{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
+.ov-ref{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;letter-spacing:.12em;color:#9A4850}
+.ov-next .btn{margin-top:6px}
+.ov-quick h3,.ov-th h3,.hp-priv h3{margin:0 0 10px;font-size:15px;font-weight:700}
+.ov-q{display:flex;align-items:center;gap:14px;padding:10px 8px;border-radius:14px;text-decoration:none;color:var(--ink);transition:background .25s}
+.ov-q:hover{background:#F7F5F2}
+.ov-q svg.ni{flex:none;width:36px;height:36px;stroke:none}
+.ov-q b{display:block;font-size:14.5px}.ov-q small{display:block;font-size:12.5px;color:var(--muted)}
+.ov-th{display:flex;justify-content:space-between;align-items:baseline}.ov-th span{font-size:12.5px;font-weight:700;color:var(--faint)}
+.ov-items{display:flex;flex-wrap:wrap;gap:8px}
+.ov-it{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);padding:9px 14px;border-radius:999px;background:#F7F5F2;transition:background .25s}
+.ov-it:hover{background:var(--t-bus)}
+.ov-it i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--c-bus)}
+.ov-it svg{width:13px;height:13px;color:#9A4850}
+.ov-done{display:flex;align-items:center;gap:12px;font-size:14.5px;color:var(--ink)}
+.ov-done svg.i{width:30px;height:30px;padding:6px;border-radius:50%;background:#E7F7EE;color:#1E9E52}
+.acc-body .acc-form{margin-top:0;padding:24px;border-radius:22px}
+.acc-body .acc-form h3{font-size:15px;font-weight:700;margin:0 0 14px}
+.pf-h2{margin-top:24px!important;padding-top:20px;border-top:1px solid var(--line)}
+.pf-h2 em,.acc-body .fld em{font-style:normal;font-weight:500;color:var(--faint)}
+.acc-body .btn{background:#1E2127}
+.acc-body .btn:hover{background:var(--c-bus)}
+.acc-body .btn.c{background:linear-gradient(135deg,#C97A7F,#A34E55)}
+.pr-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.pr-row:first-child{padding-top:0}
+.pr-row b{display:block;font-size:15px}.pr-row small{display:block;margin-top:2px;font-size:13px;color:var(--muted)}
+.pr-seg{flex:none;display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:#F3F3F5}
+.pr-seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.pr-seg button[aria-pressed="true"]{background:#fff;color:#1E2127;box-shadow:0 4px 10px -6px rgba(38,42,49,.5)}
+.pr-sel{flex:none;width:auto;min-width:150px}
+.pr-sw{flex:none;position:relative;width:48px;height:28px;border:0;border-radius:999px;cursor:pointer;background:#DADBDF;transition:background .3s;padding:0}
+.pr-sw i{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.pr-sw[aria-checked="true"],.pr-sw.on{background:#1E9E52}
+.pr-sw[aria-checked="true"] i,.pr-sw.on i{transform:translateX(20px)}
+.pr-sw.locked{opacity:.55;cursor:default}
+.hp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.hp-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;border:0;border-radius:20px;cursor:pointer;font:inherit;text-align:left;text-decoration:none;color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,transform .3s var(--ease)}
+.hp-card:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1px #1E2127}
+.hp-card svg.i{width:38px;height:38px;padding:9px;border-radius:12px;background:#F7F5F2;color:#9A4850;margin-bottom:6px}
+.hp-card b{font-size:15px}.hp-card small{font-size:13px;color:var(--muted);line-height:1.5}
+.hp-priv ul{margin:0 0 14px;padding-left:18px;color:var(--muted);font-size:14px;line-height:1.8}
+.hp-del{font-size:13.5px;color:#9A4850}
+@media (max-width:1100px){.acc2{grid-template-columns:minmax(0,1fr);gap:18px}.acc-side{position:static;min-width:0}.acc2 .acc-tabs{max-width:100%}
+  .as-card{flex-direction:row;flex-wrap:wrap;text-align:left;align-items:center;padding:20px}
+  .as-card .acc-av{width:60px;height:60px;font-size:26px}.as-card .acc-id{flex:1}.as-card .acc-ph{justify-content:flex-start}
+  .acc2 .acc-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;border-radius:999px;padding:5px;position:sticky;top:64px;z-index:5;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .acc2 .acc-tabs::-webkit-scrollbar{display:none}
+  .acc2 .acc-tabs button{border-radius:999px;padding:10px 14px;white-space:nowrap}
+  .acc2 .acc-out{order:9}}
+@media (max-width:640px){.ov-stats{gap:8px}.ov-st{padding:14px 12px}.ov-st b{font-size:30px}.ov-st span{font-size:10.5px;letter-spacing:.06em}
+  .ov-grid,.hp-grid{grid-template-columns:1fr}.pr-row{flex-direction:column;align-items:flex-start;gap:10px}.pr-seg{max-width:100%;overflow-x:auto}
+  .acc-body .acc-form{padding:18px}.as-card{gap:10px}.as-meter{margin-top:0}}
+/* navbar: sign-in sits at the far right */
+@media (min-width:1101px){header .hcta{margin-left:0}}
+.ov-st b,.ov-d b{font-family:var(--f-sans);font-weight:700;letter-spacing:-.03em}
+.ov-st b{font-size:34px}
+.hp-out{display:none;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-top:14px;border:0;border-radius:16px;cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;color:#9A4850;background:#fff;box-shadow:inset 0 0 0 1px rgba(154,72,80,.3)}
+.hp-out svg.i{width:17px;height:17px}
+@media (max-width:1100px){.acc2 .acc-out{display:none}.hp-out{display:flex}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2453,9 +2559,9 @@ body.acc-off .mband{display:none}
       <a href="#cabs" data-sec="cabs"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-cab"/></svg>Cabs</a>
       <a href="#darshan" data-sec="darshan"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-temple"/></svg>TTD</a>
     </nav>
-    <a class="hbk" href="#bookings" data-sec="bookings" aria-label="My bookings" id="acctBtn"><span class="av" id="acctAv" hidden></span><svg class="i" id="acctIco"><use href="#i-ticket"/></svg><span class="hbk-t">My bookings</span><span class="count" id="bkCount">0</span></a>
     <button class="hdesk" type="button" id="hDesk" aria-label="Open the VK travel desk"><span class="hd-ic"><svg class="i"><use href="#i-headset"/></svg><i></i></span><span class="hd-t"><small>Travel desk</small><b>Talk to us</b></span></button>
     <a class="btn c sm hcta" href="#search" data-cursor="Search">Book a ride <svg><use href="#arrow"/></svg></a>
+    <a class="hbk" href="#bookings" data-sec="bookings" aria-label="My bookings" id="acctBtn"><span class="av" id="acctAv" hidden></span><svg class="i" id="acctIco"><use href="#i-ticket"/></svg><span class="hbk-t">My bookings</span><span class="count" id="bkCount">0</span></a>
   </div>
 </header>
 
@@ -2573,24 +2679,47 @@ body.acc-off .mband{display:none}
 <section id="account" aria-label="My account">
   <div class="wrap">
     <div class="acc-demo" id="accDemo" hidden>Preview mode: accounts here are stored only in this browser.</div>
-    <div class="acc-head">
-      <span class="acc-av" id="accAv">S</span>
-      <div class="acc-id"><h1 id="accName">My account</h1><span class="acc-ph"><svg class="i"><use href="#i-wa"/></svg><span id="accPhone">—</span><b class="vbadge"><svg class="i"><use href="#i-check"/></svg>Verified</b></span></div>
-      <button type="button" class="btn o sm acc-out" id="accOut"><svg class="i"><use href="#i-out"/></svg>Log out</button>
+    <div class="acc2">
+    <aside class="acc-side">
+      <div class="as-card">
+        <span class="acc-av" id="accAv">S</span>
+        <div class="acc-id"><h1 id="accName">My account</h1><span class="acc-ph"><svg class="i"><use href="#i-wa"/></svg><span id="accPhone">—</span><b class="vbadge"><svg class="i"><use href="#i-check"/></svg>Verified</b></span><small class="as-since" id="accSince"></small></div>
+        <div class="as-meter"><div class="as-mt"><span>Profile</span><b id="accPct">0%</b></div><span class="as-bar"><i id="accBar"></i></span></div>
+      </div>
+      <nav class="acc-tabs" role="tablist" aria-label="Account sections">
+        <button type="button" role="tab" data-at="ov" aria-selected="true"><svg class="i"><use href="#i-home"/></svg><span>Overview</span></button>
+        <button type="button" role="tab" data-at="trips" aria-selected="false"><svg class="i"><use href="#i-ticket"/></svg><span>My trips</span><em id="accNTrips"></em></button>
+        <button type="button" role="tab" data-at="enq" aria-selected="false"><svg class="i"><use href="#i-chat"/></svg><span>Enquiries</span><em id="accNEnq"></em></button>
+        <button type="button" role="tab" data-at="trav" aria-selected="false"><svg class="i"><use href="#i-users"/></svg><span>Travellers</span><em id="accNTrav"></em></button>
+        <button type="button" role="tab" data-at="prof" aria-selected="false"><svg class="i"><use href="#i-user"/></svg><span>Profile</span></button>
+        <button type="button" role="tab" data-at="pref" aria-selected="false"><svg class="i"><use href="#i-shield"/></svg><span>Preferences</span></button>
+        <button type="button" role="tab" data-at="help" aria-selected="false"><svg class="i"><use href="#i-headset"/></svg><span>Help &amp; privacy</span></button>
+      </nav>
+      <button type="button" class="acc-out" id="accOut"><svg class="i"><use href="#i-out"/></svg>Log out</button>
+    </aside>
+    <div class="acc-body">
+    <div class="acc-pane" data-ap="ov">
+      <div class="ov-hi"><span class="ov-eb" id="ovEb">Good day</span><h2 id="ovHi">Welcome back</h2><p>Everything for your next journey, in one place.</p></div>
+      <div class="ov-stats" id="ovStats"></div>
+      <div class="ov-grid">
+        <div class="ov-next" id="ovNext"></div>
+        <div class="ov-quick"><h3>Plan something new</h3>
+          <a href="#search" data-tab="bus" class="ov-q"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-bus"/></svg><span><b>Book a bus</b><small>Seats, fares, live availability</small></span></a>
+          <a href="#cabs" class="ov-q"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-cab"/></svg><span><b>Plan a cab</b><small>Outstation, airport, round trip</small></span></a>
+          <a href="#ttd" class="ov-q"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-temple"/></svg><span><b>TTD darshan help</b><small>Tickets, sevas and rooms</small></span></a>
+          <a href="#tours" class="ov-q"><svg class="i ni" viewBox="0 0 24 24"><use href="#ni-tour"/></svg><span><b>Browse tours</b><small>74 curated packages</small></span></a>
+        </div>
+      </div>
+      <div class="ov-todo" id="ovTodo"></div>
     </div>
-    <div class="acc-tabs" role="tablist" aria-label="Account sections">
-      <button type="button" role="tab" data-at="trips" aria-selected="true"><svg class="i"><use href="#i-ticket"/></svg>My trips</button>
-      <button type="button" role="tab" data-at="enq" aria-selected="false"><svg class="i"><use href="#i-chat"/></svg>Enquiries</button>
-      <button type="button" role="tab" data-at="trav" aria-selected="false"><svg class="i"><use href="#i-users"/></svg>Travellers</button>
-      <button type="button" role="tab" data-at="prof" aria-selected="false"><svg class="i"><use href="#i-user"/></svg>Profile</button>
-    </div>
-    <div class="acc-pane" data-ap="trips">
+    <div class="acc-pane" data-ap="trips" hidden>
+      <div class="ap-h"><h2>My trips</h2><p>Bus tickets booked while you are signed in.</p></div>
       <div class="acc-seg" role="group" aria-label="Show trips"><button type="button" data-tf="up" aria-pressed="true">Upcoming</button><button type="button" data-tf="past" aria-pressed="false">Completed</button></div>
       <div id="accTrips"></div>
     </div>
-    <div class="acc-pane" data-ap="enq" hidden><div id="accEnq"></div></div>
+    <div class="acc-pane" data-ap="enq" hidden><div class="ap-h"><h2>Enquiries</h2><p>Cab, tour and TTD requests, with live status from our team.</p></div><div id="accEnq"></div></div>
     <div class="acc-pane" data-ap="trav" hidden>
-      <p class="acc-note">Save the people you travel with. At checkout, tap a name to fill in their details.</p>
+      <div class="ap-h"><h2>Travellers</h2><p>Save the people you travel with. At checkout, tap a name to fill in their details.</p></div>
       <div id="accTrav"></div>
       <form class="acc-form tv-form" id="tvForm" novalidate>
         <h3 id="tvTitle">Add a traveller</h3>
@@ -2603,16 +2732,48 @@ body.acc-off .mband{display:none}
       </form>
     </div>
     <div class="acc-pane" data-ap="prof" hidden>
+      <div class="ap-h"><h2>Profile</h2><p>Used on your tickets and when our team calls you.</p></div>
       <form class="acc-form" id="pfForm" novalidate>
+        <h3>Personal details</h3>
         <div class="acc-grid2">
           <label class="fld" for="pfName"><span>Full name</span><input class="in" id="pfName" autocomplete="name" maxlength="60"><small class="fe"></small></label>
-          <label class="fld" for="pfEmail"><span>Email <em>(optional)</em></span><input class="in" id="pfEmail" type="email" autocomplete="email" placeholder="you@example.com"><small class="fe"></small></label>
+          <label class="fld" for="pfEmail"><span>Email <em>(for e-tickets)</em></span><input class="in" id="pfEmail" type="email" autocomplete="email" placeholder="you@example.com"><small class="fe"></small></label>
           <label class="fld" for="pfGender"><span>Gender</span><select class="in" id="pfGender"><option value="">Prefer not to say</option><option value="M">Male</option><option value="F">Female</option><option value="O">Other</option></select></label>
           <label class="fld" for="pfDob"><span>Date of birth <em>(optional)</em></span><input class="in" id="pfDob" type="date"></label>
-          <div class="fld g2"><span>WhatsApp number</span><div class="ro"><svg class="i"><use href="#i-wa"/></svg><b id="pfPhone">—</b><span class="vbadge"><svg class="i"><use href="#i-check"/></svg>Verified</span></div></div>
+          <label class="fld" for="pfCity"><span>Home city <em>(we pre-fill your searches)</em></span><select class="in" id="pfCity"><option value="">Choose a city</option></select></label>
+          <div class="fld"><span>WhatsApp number</span><div class="ro"><svg class="i"><use href="#i-wa"/></svg><b id="pfPhone">—</b><span class="vbadge"><svg class="i"><use href="#i-check"/></svg>Verified</span></div></div>
+        </div>
+        <h3 class="pf-h2">Emergency contact <em>(recommended for overnight trips)</em></h3>
+        <div class="acc-grid2">
+          <label class="fld" for="pfEmName"><span>Name</span><input class="in" id="pfEmName" maxlength="60" autocomplete="off" placeholder="Family member or friend"></label>
+          <label class="fld" for="pfEmPhone"><span>Mobile number</span><input class="in" id="pfEmPhone" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10-digit number"><small class="fe"></small></label>
         </div>
         <div class="acc-actions"><button type="submit" class="btn" id="pfSave">Save changes</button></div>
       </form>
+    </div>
+    <div class="acc-pane" data-ap="pref" hidden>
+      <div class="ap-h"><h2>Preferences</h2><p>Small details that make every booking faster.</p></div>
+      <form class="acc-form" id="prForm" novalidate>
+        <div class="pr-row"><div><b>Seat preference</b><small>We pick these first when you choose seats.</small></div><div class="pr-seg" data-pr="seat"><button type="button" data-v="window">Window</button><button type="button" data-v="aisle">Aisle</button><button type="button" data-v="">No preference</button></div></div>
+        <div class="pr-row"><div><b>Language for calls</b><small>Our travel desk will speak to you in this language.</small></div><select class="in pr-sel" id="prLang"><option value="en">English</option><option value="te">Telugu</option><option value="kn">Kannada</option><option value="ta">Tamil</option><option value="hi">Hindi</option></select></div>
+        <div class="pr-row"><div><b>Trip updates on WhatsApp</b><small>Tickets, boarding points and delays. Always on for booked trips.</small></div><span class="pr-sw on locked" aria-label="Always on"><i></i></span></div>
+        <div class="pr-row"><div><b>Offers and new routes</b><small>A few messages a month. Never spam.</small></div><button type="button" class="pr-sw" id="prOffers" role="switch" aria-checked="false" aria-label="Offers and new routes"><i></i></button></div>
+        <div class="pr-row"><div><b>Senior citizen or accessibility help</b><small>We add a note so staff can help with boarding.</small></div><button type="button" class="pr-sw" id="prAssist" role="switch" aria-checked="false" aria-label="Boarding assistance"><i></i></button></div>
+        <div class="acc-actions"><button type="submit" class="btn" id="prSave">Save preferences</button></div>
+      </form>
+    </div>
+    <div class="acc-pane" data-ap="help" hidden>
+      <div class="ap-h"><h2>Help &amp; privacy</h2><p>We are a message away, every day.</p></div>
+      <div class="hp-grid">
+        <button type="button" class="hp-card" data-open-desk><svg class="i"><use href="#i-headset"/></svg><b>Talk to the travel desk</b><small>WhatsApp, call or email our team.</small></button>
+        <a class="hp-card" href="#faq"><svg class="i"><use href="#i-chat"/></svg><b>Questions, answered</b><small>Booking, changes, refunds and more.</small></a>
+        <a class="hp-card" href="#ttdguide"><svg class="i"><use href="#i-shield"/></svg><b>TTD rules &amp; tips</b><small>Dress code, documents and timings.</small></a>
+      </div>
+      <div class="hp-priv"><h3>Your privacy</h3><ul><li>Only you can see your trips, travellers and enquiries.</li><li>We use your number only for codes, tickets and trip updates.</li><li>We never sell or share your details.</li></ul>
+        <button type="button" class="link hp-del" data-open-desk>Ask us to delete my account</button></div>
+      <button type="button" class="hp-out" data-logout><svg class="i"><use href="#i-out"/></svg>Log out of this device</button>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -3668,7 +3829,7 @@ const CFG=window.SGVK_CONFIG||{};
 /* "Your trips" section is switched off until showTrips is set to true in config.js */
 if(!CFG.showTrips)document.body.classList.add("no-trips");
 if(!(CFG.supabaseUrl&&CFG.supabaseAnonKey)&&!CFG.demoLogin)document.body.classList.add("acc-off");
-const ACC={api:null,mode:"off",user:null,profile:null,trav:[],trips:[],enq:[],phone:"",tf:"up",tab:"trips",editTv:null};
+const ACC={api:null,mode:"off",user:null,profile:null,trav:[],trips:[],enq:[],phone:"",tf:"up",tab:"ov",editTv:null};
 const fmtPh=p=>{const d=String(p||"").replace(/\D/g,"").slice(-10);return d?`+91 ${d.slice(0,5)} ${d.slice(5)}`:""};
 const ten=p=>String(p||"").replace(/\D/g,"").slice(-10);
 function supaApi(c){const q=async x=>{const {data,error}=await x;if(error)throw error;return data};
@@ -3726,7 +3887,8 @@ async function accSignedIn(u,quiet){ACC.user={id:u.id,phone:ten(u.phone)};
 async function accLoad(){if(!ACC.user)return;
   const [t,v,q]=await Promise.all(["bookings","travellers","enquiries"].map(n=>ACC.api.list(n).catch(()=>[])));
   ACC.trips=t;ACC.trav=v;ACC.enq=q;accRender()}
-function accHeader(){const b=$("#acctBtn"),tb=$("#tbAcct");if(ACC.mode==="off"){document.body.classList.add("acc-off");return}
+function accCity(){const c=ACC.profile&&ACC.profile.home_city;if(c&&!accCity.done&&!S.searched&&CITY[c]){accCity.done=1;S.from=c;$("#bFrom").value=c;if(S.to===c){S.to=NAMES.find(x=>x!==c);$("#bTo").value=S.to}}}
+function accHeader(){accCity();const b=$("#acctBtn"),tb=$("#tbAcct");if(ACC.mode==="off"){document.body.classList.add("acc-off");return}
   b.classList.add("acct");tb.classList.add("acct");b.href="#account";b.dataset.sec="account";tb.href="#account";tb.dataset.sec="account";tb.querySelector("use").setAttribute("href","#i-user");
   if(ACC.user){const n=(ACC.profile&&ACC.profile.full_name)||"";const first=n.split(" ")[0]||"Account";
     $("#acctAv").hidden=false;$("#acctAv").textContent=(n[0]||"S").toUpperCase();$("#acctIco").style.display="none";b.querySelector(".hbk-t").textContent=first;b.setAttribute("aria-label","My account");tb.querySelector("span").textContent="Account"}
@@ -3774,14 +3936,15 @@ function lgDone(){if(lgAfter){const f=lgAfter;lgAfter=null;f()}else if(!$("#bFor
 function showAccount(tab){if(!ACC.user){openLogin();return}const b=document.body;b.classList.add("warm");
   if(!b.classList.contains("page-account")){b.classList.remove("page-results","page-ttd","page-tours");b.classList.add("page-account");try{history.pushState({p:"account"},"")}catch(e){}}
   $("#seatBar").hidden=true;accTab(tab||ACC.tab);accRender();accLoad();scrollTo({top:0,behavior:"instant"});onScroll()}
-function accTab(t){ACC.tab=t;$$(".acc-tabs [data-at]").forEach(x=>x.setAttribute("aria-selected",x.dataset.at===t));$$(".acc-pane").forEach(p=>p.hidden=p.dataset.ap!==t)}
+function accTab(t){ACC.tab=t;if(document.body.classList.contains("page-account"))scrollTo({top:0,behavior:"smooth"});$$(".acc-tabs [data-at]").forEach(x=>x.setAttribute("aria-selected",x.dataset.at===t));{const nav=$(".acc-tabs"),cur=nav.querySelector(`[data-at="${t}"]`);if(cur&&nav.scrollWidth>nav.clientWidth)nav.scrollTo({left:cur.offsetLeft-(nav.clientWidth-cur.offsetWidth)/2,behavior:"smooth"})}$$(".acc-pane").forEach(p=>p.hidden=p.dataset.ap!==t)}
 $(".acc-tabs").addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(b)accTab(b.dataset.at)});
 $(".acc-seg").addEventListener("click",e=>{const b=e.target.closest("[data-tf]");if(!b)return;ACC.tf=b.dataset.tf;$$(".acc-seg [data-tf]").forEach(x=>x.setAttribute("aria-pressed",x===b));accRender()});
-$("#accOut").onclick=async()=>{try{await ACC.api.out()}catch(e){}ACC.user=null;ACC.profile=null;ACC.trips=[];ACC.trav=[];ACC.enq=[];accHeader();showHome();toast("You are logged out.")};
+$("#accOut").onclick=async()=>{try{await ACC.api.out()}catch(e){}ACC.user=null;ACC.profile=null;ACC.trips=[];ACC.trav=[];ACC.enq=[];ACC.tab="ov";accHeader();showHome();toast("You are logged out.")};
 const KIND={bus:"BUS",cab:"CAB",drs:"DARSHAN",ttd:"TTD"};
 function accRender(){if(!ACC.user)return;const p=ACC.profile||{},n=p.full_name||"Traveller";
   $("#accAv").textContent=(n[0]||"S").toUpperCase();$("#accName").textContent=n;$("#accPhone").textContent=fmtPh(ACC.user.phone);$("#pfPhone").textContent=fmtPh(ACC.user.phone);
-  if(document.activeElement&&!$("#pfForm").contains(document.activeElement)){$("#pfName").value=p.full_name||"";$("#pfEmail").value=p.email||"";$("#pfGender").value=p.gender||"";$("#pfDob").value=p.dob||""}
+  if(document.activeElement&&!$("#pfForm").contains(document.activeElement)){$("#pfName").value=p.full_name||"";$("#pfEmail").value=p.email||"";$("#pfGender").value=p.gender||"";$("#pfDob").value=p.dob||"";$("#pfCity").value=p.home_city||"";$("#pfEmName").value=p.emergency_name||"";$("#pfEmPhone").value=p.emergency_phone||""}
+  accOverview(p,n);accPrefsFill(p);
   const td=iso(today);const L=ACC.trips.filter(b=>ACC.tf==="up"?b.date>=td:b.date<td);
   $("#accTrips").innerHTML=L.length?`<div class="mine">${L.map(b=>{const d=fromIso(b.date);return `<div class="stub ${b.kind}"><div class="a"><span class="r">${esc(b.ref)} · ${KIND[b.kind]||"TRIP"}</span><h4>${esc(b.title)}</h4><div class="m">${esc(b.line||"")}</div><span class="s">${esc(b.status||"")}</span></div><div class="b">${d.getDate()}<small>${d.toLocaleDateString("en-IN",{month:"short"})}</small></div></div>`}).join("")}</div>`
     :`<div class="acc-empty"><b>${ACC.tf==="up"?"No upcoming trips":"No completed trips yet"}</b>Bus tickets you book while logged in appear here.<br><a class="btn sm" href="#search" data-tab="bus">Search buses</a></div>`;
@@ -3790,6 +3953,32 @@ function accRender(){if(!ACC.user)return;const p=ACC.profile||{},n=p.full_name||
     :`<div class="acc-empty"><b>No enquiries yet</b>Cab and TTD enquiries you send while logged in appear here with their status.<br><a class="btn sm" href="#cabs">Cab enquiry</a></div>`;
   $("#accTrav").innerHTML=ACC.trav.length?ACC.trav.map(t=>`<div class="tv"><span class="ini">${esc((t.name||"?")[0].toUpperCase())}</span><div><b>${esc(t.name)}</b><span>${t.age} yrs · ${{M:"Male",F:"Female",O:"Other"}[t.gender]||""}</span></div><button type="button" data-tvedit="${t.id}" aria-label="Edit ${esc(t.name)}"><svg class="i"><use href="#i-edit"/></svg></button><button type="button" data-tvdel="${t.id}" aria-label="Remove ${esc(t.name)}"><svg class="i"><use href="#i-x"/></svg></button></div>`).join("")
     :`<div class="acc-empty"><b>No saved travellers</b>Add family and friends once, then fill their details at checkout in one tap.</div>`}
+/* overview, counts and profile completeness */
+function accOverview(p,n){const first=n.split(" ")[0],h=new Date().getHours(),td=iso(today);
+  $("#ovEb").textContent=h<12?"Good morning":h<17?"Good afternoon":"Good evening";$("#ovHi").innerHTML=`Welcome back, <em>${esc(first)}</em>`;
+  const up=ACC.trips.filter(b=>b.date>=td).sort((a,b)=>a.date.localeCompare(b.date)),open=ACC.enq.filter(r=>!["confirmed","done","closed","cancelled"].includes(r.status||"new"));
+  const cnt=(id,v)=>{$(id).textContent=v||""};cnt("#accNTrips",up.length);cnt("#accNEnq",open.length);cnt("#accNTrav",ACC.trav.length);
+  $("#ovStats").innerHTML=[["ov","trips",up.length,"Upcoming trips"],["","enq",open.length,"Open enquiries"],["","trav",ACC.trav.length,"Saved travellers"]].map(([,t,v,l])=>`<button type="button" class="ov-st" data-go="${t}"><b>${v}</b><span>${l}</span></button>`).join("");
+  const nx=up[0];$("#ovNext").innerHTML=nx?(()=>{const d=fromIso(nx.date);return `<span class="ov-k">Next journey</span><div class="ov-tk"><div class="ov-d"><b>${d.getDate()}</b><small>${d.toLocaleDateString("en-IN",{month:"short"})}</small></div><div><h3>${esc(nx.title)}</h3><p>${esc(nx.line||"")}</p><span class="ov-ref">${esc(nx.ref)}</span></div></div><button type="button" class="link" data-go="trips">All trips →</button>`})()
+    :`<span class="ov-k">Next journey</span><h3 class="ov-none">No trips booked yet</h3><p class="ov-np">When you book a bus while signed in, your ticket will be waiting here.</p><a class="btn c sm" href="#search" data-tab="bus">Find a bus <svg><use href="#arrow"/></svg></a>`;
+  const items=[["Full name",!!p.full_name,"prof"],["Email for e-tickets",!!p.email,"prof"],["Home city",!!p.home_city,"prof"],["Emergency contact",!!(p.emergency_name&&p.emergency_phone),"prof"],["A saved traveller",ACC.trav.length>0,"trav"],["Seat preference",!!((p.prefs||{}).seat),"pref"]];
+  const done=items.filter(x=>x[1]).length,pct=Math.round(done/items.length*100);$("#accPct").textContent=pct+"%";$("#accBar").style.width=pct+"%";
+  $("#ovTodo").innerHTML=pct===100?`<div class="ov-done">${'<svg class="i"><use href="#i-check"/></svg>'}<span><b>Your profile is complete.</b> Bookings will be faster from here.</span></div>`
+    :`<div class="ov-th"><h3>Finish your profile</h3><span>${done} of ${items.length} done</span></div><div class="ov-items">${items.filter(x=>!x[1]).map(x=>`<button type="button" class="ov-it" data-go="${x[2]}"><i></i>${x[0]}<svg><use href="#arrow"/></svg></button>`).join("")}</div>`;
+  if(!$("#pfCity").options.length||$("#pfCity").options.length<2)$("#pfCity").innerHTML='<option value="">Choose a city</option>'+NAMES.map(c=>`<option>${c}</option>`).join("");
+  const since=p.created_at||ACC.user.created_at;$("#accSince").textContent=since?"Member since "+new Date(since).toLocaleDateString("en-IN",{month:"long",year:"numeric"}):"VK Ride member"}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g&&document.body.classList.contains("page-account"))accTab(g.dataset.go);
+  const d=e.target.closest("[data-open-desk]");if(d){e.preventDefault();const dk=$("#sdock");if(dk&&!dk.classList.contains("open"))setTimeout(()=>$("#cdFab").click(),0)}});
+document.addEventListener("click",e=>{if(e.target.closest("[data-logout]"))$("#accOut").click()});
+/* preferences */
+function accPrefsFill(p){const r=p.prefs||{};if($("#prForm").contains(document.activeElement))return;
+  $$('[data-pr="seat"] button').forEach(b=>b.setAttribute("aria-pressed",(r.seat||"")===b.dataset.v));$("#prLang").value=r.lang||"en";
+  $("#prOffers").setAttribute("aria-checked",!!r.offers);$("#prAssist").setAttribute("aria-checked",!!r.assist)}
+$('[data-pr="seat"]').addEventListener("click",e=>{const b=e.target.closest("button");if(b)$$('[data-pr="seat"] button').forEach(x=>x.setAttribute("aria-pressed",x===b))});
+$$("#prOffers,#prAssist").forEach(b=>b.addEventListener("click",()=>b.setAttribute("aria-checked",b.getAttribute("aria-checked")!=="true")));
+$("#prForm").onsubmit=async e=>{e.preventDefault();const sel=$('[data-pr="seat"] [aria-pressed="true"]');
+  const prefs={seat:sel?sel.dataset.v:"",lang:$("#prLang").value,offers:$("#prOffers").getAttribute("aria-checked")==="true",assist:$("#prAssist").getAttribute("aria-checked")==="true"};
+  const btn=$("#prSave");btn.disabled=true;try{await ACC.api.saveProfile(ACC.user.id,{prefs});ACC.profile={...(ACC.profile||{}),prefs};accRender();toast("Preferences saved.")}catch(x){toast(friendly(x))}finally{btn.disabled=false}};
 /* travellers */
 const tvReset=()=>{ACC.editTv=null;$("#tvName").value="";$("#tvAge").value="";$("#tvGender").value="M";$("#tvTitle").textContent="Add a traveller";$("#tvSave").textContent="Save traveller";$("#tvCancel").hidden=true;fmark("tvName","");fmark("tvAge","")};
 $("#tvCancel").onclick=tvReset;
@@ -3806,7 +3995,8 @@ $("#tvForm").onsubmit=async e=>{e.preventDefault();const n=$("#tvName").value.tr
 /* profile */
 $("#pfForm").onsubmit=async e=>{e.preventDefault();const n=$("#pfName").value.trim(),em=$("#pfEmail").value.trim();
   const er=[fmark("pfName",nameMsg(n)),fmark("pfEmail",!em||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)?"":"Enter a valid email or leave it empty.")].filter(Boolean);if(er.length)return;
-  const p={full_name:n,email:em||null,gender:$("#pfGender").value||null,dob:$("#pfDob").value||null,phone:ACC.user.phone};
+  const ep=cleanPhone($("#pfEmPhone").value);if(fmark("pfEmPhone",!ep||phoneOk(ep)?"":"Enter a 10-digit mobile number."))return;
+  const p={full_name:n,email:em||null,gender:$("#pfGender").value||null,dob:$("#pfDob").value||null,home_city:$("#pfCity").value||null,emergency_name:$("#pfEmName").value.trim()||null,emergency_phone:ep||null,phone:ACC.user.phone};
   const btn=$("#pfSave");btn.disabled=true;try{await ACC.api.saveProfile(ACC.user.id,p);ACC.profile={...(ACC.profile||{}),...p};accHeader();accRender();toast("Profile saved.")}catch(x){toast(friendly(x))}finally{btn.disabled=false}};
 /* saving trips and enquiries */
 async function accSaveBooking(b){if(!ACC.user||b.kind!=="bus")return;try{const r=await ACC.api.add("bookings",{ref:b.ref,kind:b.kind,title:b.title,date:b.date,line:b.line||"",status:b.status||"",total:b.total||0});ACC.trips.unshift(r);accRender()}catch(e){}}

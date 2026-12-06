@@ -75,3 +75,10 @@ create index if not exists enquiries_user on public.enquiries (user_id, created_
 -- Added for tour package enquiries. Safe to run again on an existing project:
 alter table public.enquiries drop constraint if exists enquiries_kind_check;
 alter table public.enquiries add constraint enquiries_kind_check check (kind in ('cab','ttd','pkg'));
+
+-- Account dashboard fields (home city, emergency contact, preferences)
+alter table public.profiles add column if not exists home_city text;
+alter table public.profiles add column if not exists emergency_name text;
+alter table public.profiles add column if not exists emergency_phone text;
+alter table public.profiles add column if not exists prefs jsonb default '{}'::jsonb;
+alter table public.profiles add column if not exists created_at timestamptz default now();
