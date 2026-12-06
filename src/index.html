@@ -2280,6 +2280,43 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 .fbrand{align-items:center!important}
 .fbrand .wm3{align-items:center!important}
 .fbrand .w3-sub::before,.fbrand .w3-sub::after{display:block!important;content:"";width:22px;height:1px;background:rgba(38,42,49,.25)}
+/* ---------- Gallery: fleet feature (film + launch photo) ---------- */
+.fl-show{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,.8fr);gap:22px;align-items:stretch;margin:6px 0 40px}
+.fl-copy{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:10px 18px 10px 0}
+.fl-eb{display:inline-flex;align-items:center;gap:12px;font-size:11.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--c-help)}
+.fl-eb::before{content:"";width:30px;height:1px;background:currentColor}
+.fl-copy h3{margin:0;font-family:var(--f-serif);font-weight:500;font-size:clamp(34px,3.3vw,52px);line-height:1.02;letter-spacing:-.015em;color:#1E2127}
+.fl-copy h3 em{font-style:italic;color:#9A4850}
+.fl-copy p{margin:0;font-size:16px;line-height:1.65;color:var(--muted);max-width:40ch}
+.fl-meta{display:flex;gap:26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.fl-meta span{display:flex;align-items:baseline;gap:10px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.fl-meta b{font-family:var(--f-serif);font-style:italic;font-weight:600;font-size:22px;letter-spacing:0;color:#9A4850}
+.fl-watch{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:var(--ink);background:none;padding:0}
+.fl-watch small{font-weight:600;color:var(--faint);margin-left:-6px}
+.fl-play{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:#1E2127;box-shadow:0 14px 26px -14px rgba(20,22,27,.8);transition:transform .35s cubic-bezier(.22,1,.36,1),background .35s}
+.fl-play svg{width:20px;height:20px;margin-left:2px}
+.fl-watch:hover .fl-play{transform:scale(1.07);background:var(--c-bus)}
+.fl-frame{position:relative;margin:0;border-radius:26px;overflow:hidden;background:#1E2127;box-shadow:0 40px 70px -46px rgba(20,22,27,.75),0 0 0 1px rgba(20,22,27,.06);aspect-ratio:9/15.5}
+.fl-frame video,.fl-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.fl-photo img{transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.fl-photo:hover img{transform:scale(1.04)}
+.fl-photo{transform:translateY(34px)}
+.fl-frame::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,rgba(20,22,27,0),rgba(20,22,27,.62));pointer-events:none}
+.fl-photo figcaption{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:#fff;font-family:var(--f-serif);font-style:italic;font-size:21px;line-height:1.2}
+.fl-photo figcaption small{display:block;margin-bottom:4px;font-family:var(--f-sans);font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.fl-tag{position:absolute;left:16px;top:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#fff;background:rgba(20,22,27,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.fl-tag i{width:6px;height:6px;border-radius:50%;background:#FF5A5F;animation:flRec 1.6s ease-in-out infinite}
+@keyframes flRec{50%{opacity:.3}}
+.fl-ctrls{position:absolute;right:14px;bottom:18px;z-index:2;display:flex;gap:8px}
+.fl-ctrls button{width:40px;height:40px;border:0;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:background .3s}
+.fl-ctrls button:hover{background:rgba(255,255,255,.3)}
+.fl-ctrls svg{width:19px;height:19px}
+#flSound .on{display:none}#flSound[aria-pressed="true"] .on{display:inline}#flSound[aria-pressed="true"] .off{display:none}
+.fl-prog{position:absolute;left:16px;right:110px;bottom:37px;z-index:2;height:2px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.fl-prog i{display:block;height:100%;width:0;background:#fff}
+@media (max-width:1100px){.fl-frame{aspect-ratio:9/13}.fl-show{grid-template-columns:1fr 1fr;gap:16px}.fl-copy{grid-column:1/-1;padding:0}.fl-photo{transform:none}}
+@media (max-width:640px){.fl-show{gap:10px;margin-bottom:28px}.fl-copy{gap:12px}.fl-copy h3{font-size:30px}.fl-copy p{font-size:14.5px}.fl-meta{gap:18px;padding:10px 0}.fl-frame{border-radius:18px}.fl-tag{left:10px;top:10px;padding:4px 9px;font-size:9px}.fl-ctrls{right:8px;bottom:10px;gap:6px}.fl-ctrls button{width:34px;height:34px}.fl-prog{left:10px;right:88px;bottom:26px}.fl-photo figcaption{left:12px;right:12px;bottom:12px;font-size:15px}.fl-photo figcaption small{font-size:8.5px;letter-spacing:.2em}}
+@media (prefers-reduced-motion:reduce){.fl-tag i{animation:none}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2760,7 +2797,26 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 <!-- GALLERY -->
 <section data-home id="gallery" class="glsec">
   <div class="wrap">
-    <div class="sh rv"><span class="eb">Gallery</span><h2>See our <span class="serif">fleet &amp; trips</span></h2><p>Tap a photo to view it large. Send us your bus interior photos and trip videos and we add them here.</p></div>
+    <div class="sh rv"><span class="eb">Gallery</span><h2>See our <span class="serif">fleet &amp; trips</span></h2><p>Our coaches, cabs and the journeys they make. Tap any photo to view it large.</p></div>
+    <div class="fl-show rv" id="fleetShow">
+      <div class="fl-copy">
+        <span class="fl-eb">The fleet · Launch day</span>
+        <h3>New coaches, <em>blessed for the road</em></h3>
+        <p>A fresh line-up of VK Ride coaches, garlanded and ready for their first journeys. Step inside the film for a closer look at every detail.</p>
+        <div class="fl-meta"><span><b>01</b>Film · 0:39</span><span><b>02</b>Launch line-up</span></div>
+        <button type="button" class="fl-watch" id="flWatch"><span class="fl-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>Watch the film <small>with sound</small></button>
+      </div>
+      <figure class="fl-frame fl-film">
+        <video id="flVid" muted loop playsinline preload="none" poster="media/fleet-poster.webp" aria-label="Film of a new VK Ride coach, inside and out"><source src="media/fleet-film.mp4" type="video/mp4"></video>
+        <span class="fl-tag"><i></i>Film</span>
+        <span class="fl-ctrls"><button type="button" id="flSound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button type="button" id="flFull" aria-label="Watch full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></span>
+        <span class="fl-prog" aria-hidden="true"><i id="flProg"></i></span>
+      </figure>
+      <figure class="fl-frame fl-photo">
+        <img src="img/fleet-launch.webp" alt="A line of new white VK Ride coaches with yellow roof trims, decorated with flower garlands on launch day" width="626" height="941" loading="lazy" decoding="async">
+        <figcaption><small>Launch day</small>The line-up, garlanded and ready</figcaption>
+      </figure>
+    </div>
     <div class="gl-tabs" role="group" aria-label="Gallery"><button type="button" data-gl="all" aria-pressed="true">All</button><button type="button" data-gl="fleet" aria-pressed="false">Fleet</button><button type="button" data-gl="trips" aria-pressed="false">Trips &amp; temples</button></div>
     <div class="gl-grid" id="glGrid"></div>
   </div>
@@ -3803,6 +3859,17 @@ $("#glClose").onclick=()=>$("#glBox").hidden=true;$("#glBox").addEventListener("
   let seen=false;try{seen=!!sessionStorage.getItem("sgvkHint")}catch(e){}
   if(!seen){setTimeout(()=>d.classList.add("hint"),2200);setTimeout(()=>d.classList.remove("hint"),10000)}})();
 $("#hDesk").addEventListener("click",e=>{e.stopPropagation();const d=$("#sdock");if(!d.classList.contains("open"))$("#cdFab").click()});
+/* gallery fleet film: plays muted while on screen; sound and full screen on request */
+(function(){const v=$("#flVid");if(!v)return;const snd=$("#flSound"),pr=$("#flProg"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const setSnd=on=>{v.muted=!on;snd.setAttribute("aria-pressed",on);snd.setAttribute("aria-label",on?"Turn sound off":"Turn sound on")};
+  const play=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+  if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!rm||!v.muted)play()}else v.pause()}),{threshold:.35}).observe(v);
+  v.addEventListener("timeupdate",()=>{if(v.duration)pr.style.width=(v.currentTime/v.duration*100)+"%"});
+  snd.addEventListener("click",()=>{setSnd(v.muted);play()});
+  const full=()=>{setSnd(true);v.currentTime=0;play();const f=v.requestFullscreen||v.webkitRequestFullscreen||v.webkitEnterFullscreen;if(f)try{f.call(v)}catch(e){}};
+  $("#flFull").addEventListener("click",full);$("#flWatch").addEventListener("click",full);
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement){setSnd(false)}});
+})();
 /* quick enquiry */
 $("#qkPkg").innerHTML=`<option value="tirupati">Tirupati darshan tour</option>`+`<option value="bus">Bus tickets</option><option value="cab">Cab</option><option value="other">Something else</option>`;
 $("#qkPax").innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}"${i===1?" selected":""}>${i+1}</option>`).join("");
