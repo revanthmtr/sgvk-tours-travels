@@ -2317,6 +2317,16 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 @media (max-width:1100px){.fl-frame{aspect-ratio:9/13}.fl-show{grid-template-columns:1fr 1fr;gap:16px}.fl-copy{grid-column:1/-1;padding:0}.fl-photo{transform:none}}
 @media (max-width:640px){.fl-show{gap:10px;margin-bottom:28px}.fl-copy{gap:12px}.fl-copy h3{font-size:30px}.fl-copy p{font-size:14.5px}.fl-meta{gap:18px;padding:10px 0}.fl-frame{border-radius:18px}.fl-tag{left:10px;top:10px;padding:4px 9px;font-size:9px}.fl-ctrls{right:8px;bottom:10px;gap:6px}.fl-ctrls button{width:34px;height:34px}.fl-prog{left:10px;right:88px;bottom:26px}.fl-photo figcaption{left:12px;right:12px;bottom:12px;font-size:15px}.fl-photo figcaption small{font-size:8.5px;letter-spacing:.2em}}
 @media (prefers-reduced-motion:reduce){.fl-tag i{animation:none}}
+/* fleet feature, simplified: plain text link, frames aligned */
+.fl-copy{gap:18px}
+.fl-copy p{max-width:36ch}
+.fl-watch{gap:10px;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1E2127;padding:10px 0 4px;border-bottom:1px solid rgba(30,33,39,.35);transition:color .3s,border-color .3s}
+.fl-watch svg{width:14px;height:14px}
+.fl-watch:hover{color:var(--c-bus);border-color:var(--c-bus)}
+.fl-show{align-items:center}
+.fl-photo,.fl-photo:hover{transform:none}
+.fl-film,.fl-photo{aspect-ratio:9/15}
+@media (max-width:1100px){.fl-film,.fl-photo{aspect-ratio:9/13}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2803,8 +2813,7 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
         <span class="fl-eb">The fleet · Launch day</span>
         <h3>New coaches, <em>blessed for the road</em></h3>
         <p>A fresh line-up of VK Ride coaches, garlanded and ready for their first journeys. Step inside the film for a closer look at every detail.</p>
-        <div class="fl-meta"><span><b>01</b>Film · 0:39</span><span><b>02</b>Launch line-up</span></div>
-        <button type="button" class="fl-watch" id="flWatch"><span class="fl-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>Watch the film <small>with sound</small></button>
+        <button type="button" class="fl-watch" id="flWatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch the film</button>
       </div>
       <figure class="fl-frame fl-film">
         <video id="flVid" muted loop playsinline preload="none" poster="media/fleet-poster.webp" aria-label="Film of a new VK Ride coach, inside and out"><source src="media/fleet-film.mp4" type="video/mp4"></video>
