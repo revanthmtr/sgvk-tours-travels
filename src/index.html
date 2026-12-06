@@ -2493,6 +2493,30 @@ body.acc-off .mband{display:none}
 .hp-out{display:none;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-top:14px;border:0;border-radius:16px;cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;color:#9A4850;background:#fff;box-shadow:inset 0 0 0 1px rgba(154,72,80,.3)}
 .hp-out svg.i{width:17px;height:17px}
 @media (max-width:1100px){.acc2 .acc-out{display:none}.hp-out{display:flex}}
+/* ---------- navbar: Sign in is the primary call to action; Book a ride and Travel desk leave the bar ---------- */
+header .hcta,header .hdesk{display:none!important}
+#hdr .hbk.acct{margin-left:0;height:46px;padding:0 20px 0 6px;gap:10px;border-radius:999px;font-family:var(--f-sans);font-size:14.5px;font-weight:700;letter-spacing:.01em;
+  color:#fff;background:linear-gradient(135deg,#C46F74 0%,#A34E55 55%,#8E3F47 100%)!important;box-shadow:0 14px 28px -14px rgba(142,63,71,.75),inset 0 1px 0 rgba(255,255,255,.22);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
+#hdr .hbk.acct:hover{transform:translateY(-1px);box-shadow:0 18px 32px -14px rgba(142,63,71,.85),inset 0 1px 0 rgba(255,255,255,.22)}
+#hdr .hbk.acct:focus{outline:none}
+#hdr .hbk.acct:focus-visible{outline:2px solid #1E2127;outline-offset:3px}
+#hdr .hbk.acct #acctIco{width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(255,255,255,.18);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
+#hdr .hbk.acct .hbk-t{display:inline!important}
+.hbk-go{display:none}
+#hdr .hbk.acct .hbk-go{display:block;width:15px;height:15px;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+#hdr .hbk.acct:hover .hbk-go{transform:translateX(3px)}
+/* signed in: a quiet, refined account chip */
+body.signed-in #hdr .hbk.acct{color:#1E2127;background:#fff!important;padding:0 16px 0 5px;box-shadow:inset 0 0 0 1px rgba(38,42,49,.12),0 10px 22px -16px rgba(38,42,49,.45)}
+body.signed-in #hdr .hbk.acct:hover{box-shadow:inset 0 0 0 1px rgba(38,42,49,.28),0 14px 26px -16px rgba(38,42,49,.5)}
+body.signed-in #hdr .hbk.acct .av{width:36px;height:36px;font-size:16px;font-weight:600;background:linear-gradient(135deg,#C97A7F,#8E3F47);color:#fff;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(184,92,98,.35)}
+body.signed-in #hdr .hbk.acct .hbk-go{width:13px;height:13px;color:#9A4850}
+body.signed-in #hdr .hbk.acct .hbk-t{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){#hdr .hbk.acct{height:40px;padding:0 14px 0 4px;gap:8px;font-size:13.5px;margin-left:auto}#hdr .hbk.acct #acctIco{width:32px;height:32px;padding:7px}
+  body.signed-in #hdr .hbk.acct{padding:0 12px 0 4px}body.signed-in #hdr .hbk.acct .av{width:32px;height:32px;font-size:14px}
+  body.signed-in #hdr .hbk.acct .hbk-t{max-width:84px}#hdr .hbk.acct .hbk-go{display:none}}
+@media (max-width:360px){body.signed-in #hdr .hbk.acct .hbk-t{display:none!important}body.signed-in #hdr .hbk.acct{padding:0 4px}}
+#hdr .hbk.acct{width:auto}
+@media (max-width:360px){#hdr .hbk.acct{padding:0 12px 0 4px;font-size:13px}#hdr .hbk.acct #acctIco{width:30px;height:30px}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2561,7 +2585,7 @@ body.acc-off .mband{display:none}
     </nav>
     <button class="hdesk" type="button" id="hDesk" aria-label="Open the VK travel desk"><span class="hd-ic"><svg class="i"><use href="#i-headset"/></svg><i></i></span><span class="hd-t"><small>Travel desk</small><b>Talk to us</b></span></button>
     <a class="btn c sm hcta" href="#search" data-cursor="Search">Book a ride <svg><use href="#arrow"/></svg></a>
-    <a class="hbk" href="#bookings" data-sec="bookings" aria-label="My bookings" id="acctBtn"><span class="av" id="acctAv" hidden></span><svg class="i" id="acctIco"><use href="#i-ticket"/></svg><span class="hbk-t">My bookings</span><span class="count" id="bkCount">0</span></a>
+    <a class="hbk" href="#bookings" data-sec="bookings" aria-label="My bookings" id="acctBtn"><span class="av" id="acctAv" hidden></span><svg class="i" id="acctIco"><use href="#i-ticket"/></svg><span class="hbk-t">My bookings</span><svg class="hbk-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="count" id="bkCount">0</span></a>
   </div>
 </header>
 
