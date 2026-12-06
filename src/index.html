@@ -10,14 +10,14 @@
 <link rel="apple-touch-icon" href="img/vk-icon.png">
 </head>
 <body>
-<link rel="preload" as="image" href="img/coach6-bus.webp" type="image/webp" media="(max-width:640px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero2-card.webp" type="image/webp" media="(max-width:640px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero2-md.webp" type="image/webp" media="(min-width:641px) and (max-width:1200px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/hero2-lg.webp" type="image/webp" media="(min-width:1201px)" fetchpriority="high">
 <script src="config.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" media="print" id="fontCss">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap"></noscript>
 <style>
 /* SriYatra: premium bus & cab travel for everyone. Layout follows the redBus pattern a traveller already knows:
@@ -1302,7 +1302,7 @@ footer .logo .lgimg{height:56px!important;filter:none}
   .hero h1 .l{display:inline!important}
   .hero .spaced{font-size:14px!important;line-height:1.4;margin:0}
   .hero .spaced br{display:none}
-  .hero-copy::after{content:"";display:block;width:100%;aspect-ratio:1268/705;height:auto;max-height:250px;margin:10px 0 0;border-radius:18px;background:#DCE4EA url("img/coach6-bus.webp") 50% 50%/cover no-repeat;box-shadow:0 22px 36px -28px rgba(15,27,45,.6)}
+  .hero-copy::after{content:"";display:block;width:100%;aspect-ratio:1268/705;height:auto;max-height:250px;margin:10px 0 0;border-radius:18px;background:#DCE4EA url("img/hero2-card.webp") 50% 50%/cover no-repeat;box-shadow:0 22px 36px -28px rgba(15,27,45,.6)}
   .hsearch{margin-top:10px!important;position:relative}
   .hsearch .glass{border-radius:20px;padding:8px}
   .ctabs.two button{padding:7px 8px}
@@ -2327,6 +2327,12 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
 .fl-photo,.fl-photo:hover{transform:none}
 .fl-film,.fl-photo{aspect-ratio:9/15}
 @media (max-width:1100px){.fl-film,.fl-photo{aspect-ratio:9/13}}
+/* shorter phones: keep the whole bus search, button included, on the first screen */
+@media (max-width:640px) and (max-height:700px){.hero-copy::after{aspect-ratio:auto;height:clamp(120px,calc(100svh - 470px),200px);max-height:none}}
+@media (max-width:340px) and (max-height:700px){.hero-copy::after{height:clamp(110px,calc(100svh - 505px),200px)}}
+@media (max-width:640px) and (max-height:600px){.hero-copy::after{display:none}}
+/* keep the hero subtitle readable over the busy photo */
+@media (min-width:641px){.hero .spaced{font-weight:600;color:#1E2127;text-shadow:0 0 18px rgba(255,255,255,.95),0 0 6px rgba(255,255,255,.9),0 1px 2px rgba(255,255,255,.9)}.hero .eyebrow{text-shadow:0 0 12px rgba(255,255,255,.9)}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -2816,7 +2822,7 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
         <button type="button" class="fl-watch" id="flWatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Watch the film</button>
       </div>
       <figure class="fl-frame fl-film">
-        <video id="flVid" muted loop playsinline preload="none" poster="media/fleet-poster.webp" aria-label="Film of a new VK Ride coach, inside and out"><source src="media/fleet-film.mp4" type="video/mp4"></video>
+        <video id="flVid" muted loop playsinline preload="none" data-poster="media/fleet-poster.webp" aria-label="Film of a new VK Ride coach, inside and out"><source src="media/fleet-film.mp4" type="video/mp4"></video>
         <span class="fl-tag"><i></i>Film</span>
         <span class="fl-ctrls"><button type="button" id="flSound" aria-label="Turn sound on" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path class="off" d="M16 9.5l5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button><button type="button" id="flFull" aria-label="Watch full screen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></span>
         <span class="fl-prog" aria-hidden="true"><i id="flProg"></i></span>
@@ -2981,7 +2987,7 @@ footer .flogo .lgimg{height:104px!important;width:auto;background:transparent!im
           <div class="snav"><span class="run drun"></span><button class="btn" type="button" data-next>Continue <svg><use href="#arrow"/></svg></button></div>
         </div>
         <div class="stp" data-s="2" hidden>
-          <div class="fld"><span>Devotees <span id="dMaxHint"></span></span><div class="stepper"><output id="dCount" aria-live="polite">2</output><div><button type="button" aria-label="Fewer devotees" onclick="dstep(-1)">−</button><button type="button" aria-label="More devotees" onclick="dstep(1)">+</button></div></div></div>
+          <div class="fld"><span>Devotees <span id="dMaxHint"></span></span><div class="stepper"><output id="dCount" aria-live="polite">2</output><div><button type="button" aria-label="Fewer devotees" data-dstep="-1">−</button><button type="button" aria-label="More devotees" data-dstep="1">+</button></div></div></div>
           <div class="pax" id="devotees"></div>
           <label class="fld" for="dPhone"><span>Mobile for SMS confirmation</span><input class="in" id="dPhone" inputmode="tel" placeholder="10-digit mobile" maxlength="10" autocomplete="tel-national"></label>
           <div class="snav"><button class="back" type="button" data-back>Back</button><span class="run drun"></span><button class="btn" type="button" data-next>Review <svg><use href="#arrow"/></svg></button></div>
@@ -3261,7 +3267,7 @@ function renderBuses(){
   $("#rCount").textContent=`${L.length} of ${S.list.length} buses`;
   const g=S.open?(S.sel.length?3:2):1; $$("#guide li").forEach(li=>{const k=+li.dataset.g;li.classList.toggle("now",k===g);li.classList.toggle("ok",k<g)});
   seatBar();
-  if(!L.length){$("#buses").innerHTML=`<div class="empty"><b>No buses match</b>Try removing a filter or picking another date.<div class="ctas"><button class="btn o sm" type="button" onclick="clearFilters()">Clear filters</button></div></div>`;return}
+  if(!L.length){$("#buses").innerHTML=`<div class="empty"><b>No buses match</b>Try removing a filter or picking another date.<div class="ctas"><button class="btn o sm" type="button" data-act="clear-filters">Clear filters</button></div></div>`;return}
   $("#buses").innerHTML=L.map(b=>{const dd=Math.floor((b.arr)/1440);return `<article class="bus${S.open===b.id?" open":""}" data-b="${b.id}">
     <div class="brow">
       <div class="op"><b>${b.t.line}</b><span>${b.t.model} · ${b.t.kind}</span><div class="tags">${b.t.am.slice(0,4).map(a=>`<i>${a}</i>`).join("")}</div></div>
@@ -3302,6 +3308,7 @@ function paintRange(){const r=$("#fPrice"),p=(r.value-r.min)/((r.max-r.min)||1)*
 $("#fPrice").addEventListener("input",e=>{S.pmax=+e.target.value;$("#fPriceVal").textContent=inr(S.pmax);paintRange();renderBuses()});
 $("#fOps").addEventListener("change",e=>{const c=e.target.closest("input");if(!c)return;c.checked?S.ops.add(c.value):S.ops.delete(c.value);renderBuses()});
 $("#fToggle").onclick=()=>{const o=$("#fPanel").classList.toggle("open");$("#fToggle").setAttribute("aria-expanded",o)};
+document.addEventListener("click",e=>{if(e.target.closest('[data-act="clear-filters"]'))clearFilters()});
 function clearFilters(){S.dep.clear();S.type.clear();S.arr.clear();S.am.clear();S.ops.clear();$$(".fchip").forEach(x=>x.setAttribute("aria-pressed","false"));setupFilters();renderBuses()}
 $("#fClear").onclick=clearFilters;
 $$("#fDep .fchip,#fType .fchip,#fArr .fchip,#fAm .fchip").forEach(b=>b.onclick=()=>{const set={fDep:S.dep,fType:S.type,fArr:S.arr,fAm:S.am}[b.parentElement.id],v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.setAttribute("aria-pressed",set.has(v));renderBuses()});
@@ -3535,6 +3542,7 @@ function choose(id,date){sel=id;const t=cur();$("#dType").value=id;count=Math.mi
   const dd=$("#dDate");dd.min=iso(addDays(today,1));dd.max=iso(dmaxD);if(date)dd.value=date;
   if(!dd.value||dd.value<dd.min||dd.value>dd.max||(t.day!=null&&fromIso(dd.value).getDay()!==t.day))dd.value=iso(t.day!=null?nextDow(t.day):addDays(today,21));
   $("#dMaxHint").textContent=t.per==="couple"?"· couple ticket":`· up to ${t.max}`;renderDevs();dpass()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dstep]");if(b)dstep(+b.dataset.dstep)});
 function dstep(d){const t=cur();if(t.per==="couple")return;count=Math.min(t.max,Math.max(1,count+d));renderDevs();dpass()}
 function renderDevs(){const box=$("#devotees");[...box.querySelectorAll(".p")].forEach((r,i)=>devs[i]={n:r.querySelector(".nm").value,a:r.querySelector(".ag").value,g:r.querySelector(".gd").value});
   let h="";for(let i=0;i<count;i++){const v=devs[i]||{n:"",a:"",g:"M"};h+=`<div class="p"><em>${i+1}</em><input class="in nm" placeholder="Name as on Aadhaar" value="${esc(v.n)}" aria-label="Devotee ${i+1} name"><input class="in ag" inputmode="numeric" maxlength="3" placeholder="Age" value="${esc(v.a)}" aria-label="Devotee ${i+1} age"><select class="in gd" aria-label="Devotee ${i+1} gender"><option value="M"${v.g==="M"?" selected":""}>Male</option><option value="F"${v.g==="F"?" selected":""}>Female</option></select></div>`}
@@ -3585,6 +3593,7 @@ $("#ttdForm").addEventListener("submit",async e=>{e.preventDefault();
    (through Twilio Verify) and keeps each person's profile, travellers, trips and enquiries private to them.
    Without it the site works as before; a clearly marked demo mode exists only for previews. */
 const CFG=window.SGVK_CONFIG||{};
+{const fc=document.getElementById("fontCss");if(fc){const on=()=>{fc.media="all"};if(fc.sheet)on();else fc.addEventListener("load",on)}}
 /* "Your trips" section is switched off until showTrips is set to true in config.js */
 if(!CFG.showTrips)document.body.classList.add("no-trips");
 if(!(CFG.supabaseUrl&&CFG.supabaseAnonKey)&&!CFG.demoLogin)document.body.classList.add("acc-off");
@@ -3869,7 +3878,7 @@ $("#glClose").onclick=()=>$("#glBox").hidden=true;$("#glBox").addEventListener("
   if(!seen){setTimeout(()=>d.classList.add("hint"),2200);setTimeout(()=>d.classList.remove("hint"),10000)}})();
 $("#hDesk").addEventListener("click",e=>{e.stopPropagation();const d=$("#sdock");if(!d.classList.contains("open"))$("#cdFab").click()});
 /* gallery fleet film: plays muted while on screen; sound and full screen on request */
-(function(){const v=$("#flVid");if(!v)return;const snd=$("#flSound"),pr=$("#flProg"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){const v=$("#flVid");if(!v)return;if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){v.poster=v.dataset.poster;io.disconnect()}},{rootMargin:"900px 0px"});io.observe(v)}else v.poster=v.dataset.poster;const snd=$("#flSound"),pr=$("#flProg"),rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const setSnd=on=>{v.muted=!on;snd.setAttribute("aria-pressed",on);snd.setAttribute("aria-label",on?"Turn sound off":"Turn sound on")};
   const play=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
   if("IntersectionObserver" in window)new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!rm||!v.muted)play()}else v.pause()}),{threshold:.35}).observe(v);
