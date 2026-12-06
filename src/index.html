@@ -2517,6 +2517,9 @@ body.signed-in #hdr .hbk.acct .hbk-t{max-width:120px;overflow:hidden;text-overfl
 @media (max-width:360px){body.signed-in #hdr .hbk.acct .hbk-t{display:none!important}body.signed-in #hdr .hbk.acct{padding:0 4px}}
 #hdr .hbk.acct{width:auto}
 @media (max-width:360px){#hdr .hbk.acct{padding:0 12px 0 4px;font-size:13px}#hdr .hbk.acct #acctIco{width:30px;height:30px}}
+.lg-why{display:flex;align-items:center;gap:10px;margin:0 44px 14px 0;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;color:#7E3540;background:var(--t-bus);box-shadow:inset 0 0 0 1px rgba(184,92,98,.2)}
+.lg-why svg.i{width:18px;height:18px;color:var(--c-bus);flex:none}
+.lg2:not(.s1) .lg-why{display:none}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3273,6 +3276,7 @@ body.signed-in #hdr .hbk.acct .hbk-t{max-width:120px;overflow:hidden;text-overfl
     </aside>
     <div class="lg-main">
     <button type="button" class="x lg-x" id="lgClose" aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button>
+    <div class="lg-why" id="lgWhy" hidden><svg class="i"><use href="#i-ticket"/></svg><span id="lgWhyT"></span></div>
     <div class="lg-tabs" role="tablist" aria-label="Sign in or create an account"><button type="button" role="tab" data-lgm="in" aria-selected="true">Sign in</button><button type="button" role="tab" data-lgm="up" aria-selected="false">Create account</button><i class="lg-tab-ind" aria-hidden="true"></i></div>
     <div class="lg-top"><span class="lg-wa"><svg class="i"><use href="#i-wa"/></svg></span><div><h2 id="lgTitle">Login or sign up</h2><p id="lgSub">We'll send a one-time code to your WhatsApp.</p></div></div>
     <div class="lg-demo" id="lgDemo" hidden>Preview mode: no message is sent. Use code <b>123456</b>.</div>
@@ -3656,6 +3660,7 @@ Date: ${r.date} · ${r.pax} passenger${r.pax>1?"s":""}
 Name: ${r.name} · Mobile: +91 ${r.phone}${r.notes?"\nNeeds: "+r.notes:""}`}
 $("#cbForm").addEventListener("submit",async e=>{e.preventDefault();
   const er=cbCheck();if(er.length){const b=$("#cbErr");b.hidden=false;b.textContent="Please fill the highlighted fields.";const f=$("#cbForm .qf.bad input");if(f)f.focus();return}
+  if(needLogin(()=>$("#cbForm").requestSubmit(),"cab"))return;
   const at=new Date().toISOString(),from=$("#cbFrom").value.trim(),to=$("#cbTo").value.trim();
   const r={kind:"cab",ref:"SY-C-"+Math.random().toString(36).slice(2,7).toUpperCase(),at,from,to,tripName:to?"Outstation / transfer":"Local",km:CITY[from]&&CITY[to]&&from!==to?km(from,to):0,date:$("#cbDate").value,pax:+$("#cbPax").value,
     name:$("#cName").value.trim(),phone:cleanPhone($("#cPhone").value),whatsapp:true,notes:$("#cNotes").value.trim().slice(0,600),status:"new",history:[{status:"new",at}]};
@@ -3702,7 +3707,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-close]"))closeD
 
 /* bus checkout */
 let B=null;
-function openBus(b){
+function openBus(b){if(needLogin(()=>openBus(b),"bus"))return;
   B={b,seats:S.sel.slice(),from:S.from,to:S.to,date:S.date,board:S.board,drop:S.drop,code:"",disc:0,pax:{}};
   $("#bkType").textContent=`${b.t.line} · ${b.t.kind}`;$("#bkRoute").textContent=`${S.from} → ${S.to}`;
   $("#bkDep").textContent=hm(b.dep);$("#bkArr").textContent=hm(b.arr);$("#bkDepP").textContent=" "+S.board;$("#bkArrP").textContent=" "+S.drop;
@@ -3830,6 +3835,7 @@ Name: ${r.name} · Mobile: +91 ${r.phone}${r.notes?"\nNeeds: "+r.notes:""}`}
 $("#ttdForm").addEventListener("submit",async e=>{e.preventDefault();
   const er=[fmark("tType",$("#tType").value?"":"Choose what you need help with."),...contactErr("tName","tPhone")].filter(Boolean);
   if(er.length){const b=$("#ttdErr");b.hidden=false;b.textContent="Please fill the highlighted fields.";const f=$("#ttdForm .qf.bad select,#ttdForm .qf.bad input");if(f)f.focus();return}
+  if(needLogin(()=>$("#ttdForm").requestSubmit(),"ttd"))return;
   const at=new Date().toISOString(),n=+$("#tPax").value;
   const r={kind:"ttd",ref:"SY-T-"+Math.random().toString(36).slice(2,7).toUpperCase(),at,darshan:[$("#tType").value],date:$("#tDate").value||"",alt:"",flexible:!$("#tDate").value,
     adults:n,children:0,seniors:0,from:$("#tCity").value.trim(),travel:"—",name:$("#tName").value.trim(),phone:cleanPhone($("#tPhone").value),whatsapp:true,email:"",language:"",callTime:"",notes:$("#tNotes").value.trim().slice(0,800),status:"new",history:[{status:"new",at}]};
@@ -3908,9 +3914,9 @@ async function accSignedIn(u,quiet){ACC.user={id:u.id,phone:ten(u.phone)};
   /* bring this device's earlier bookings into the account once */
   try{const k="sgvk.synced."+u.id;if(!localStorage.getItem(k)&&BK.length){const have=new Set((await ACC.api.list("bookings")).map(b=>b.ref));for(const b of BK)if(b.kind==="bus"&&!have.has(b.ref))await accSaveBooking(b);localStorage.setItem(k,"1");accLoad()}}catch(e){}
   if(!quiet)toast(`Welcome${ACC.profile&&ACC.profile.full_name?", "+ACC.profile.full_name.split(" ")[0]:""}!`)}
-async function accLoad(){if(!ACC.user)return;
-  const [t,v,q]=await Promise.all(["bookings","travellers","enquiries"].map(n=>ACC.api.list(n).catch(()=>[])));
-  ACC.trips=t;ACC.trav=v;ACC.enq=q;accRender()}
+function accLoad(){if(!ACC.user)return Promise.resolve();
+  return ACC.loading=(async()=>{const [t,v,q]=await Promise.all(["bookings","travellers","enquiries"].map(n=>ACC.api.list(n).catch(()=>[])));
+  ACC.trips=t;ACC.trav=v;ACC.enq=q;accRender()})()}
 function accCity(){const c=ACC.profile&&ACC.profile.home_city;if(c&&!accCity.done&&!S.searched&&CITY[c]){accCity.done=1;S.from=c;$("#bFrom").value=c;if(S.to===c){S.to=NAMES.find(x=>x!==c);$("#bTo").value=S.to}}}
 function accHeader(){accCity();const b=$("#acctBtn"),tb=$("#tbAcct");if(ACC.mode==="off"){document.body.classList.add("acc-off");return}
   b.classList.add("acct");tb.classList.add("acct");b.href="#account";b.dataset.sec="account";tb.href="#account";tb.dataset.sec="account";tb.querySelector("use").setAttribute("href","#i-user");
@@ -3921,7 +3927,10 @@ function accHeader(){accCity();const b=$("#acctBtn"),tb=$("#tbAcct");if(ACC.mode
 /* login sheet */
 let lgPhone="",lgT=null,lgBusy=false,lgAfter=null,lgMode="in";
 function lgSetMode(m){lgMode=m;$$("[data-lgm]").forEach(b=>b.setAttribute("aria-selected",b.dataset.lgm===m));$(".lg2").classList.toggle("up",m==="up");if(!$("#lgPhoneForm").hidden)lgStep(1)}
-function openLogin(after,mode){if(ACC.mode==="off"){showHome("#bookings");return}lgAfter=after||null;lgSetMode(mode||"in");lgStep(1);$("#lgPhone").value=lgPhone?ten(lgPhone):"";$("#lgOv").hidden=false;document.body.style.overflow="hidden";setTimeout(()=>$("#lgPhone").focus(),60)}
+/* booking needs an account: open sign-in, then carry on exactly where the visitor was */
+const WHY={bus:"Sign in to book your bus seats",cab:"Sign in to send your cab enquiry",ttd:"Sign in to send your TTD enquiry",pkg:"Sign in to enquire about this tour"};
+function needLogin(resume,kind){if(ACC.mode==="off"||ACC.user)return false;openLogin(resume,"in",WHY[kind]);toast(WHY[kind]+". It takes a minute.");return true}
+function openLogin(after,mode,why){$("#lgWhy").hidden=!why;$("#lgWhyT").textContent=why||"";if(ACC.mode==="off"){showHome("#bookings");return}lgAfter=after||null;lgSetMode(mode||"in");lgStep(1);$("#lgPhone").value=lgPhone?ten(lgPhone):"";$("#lgOv").hidden=false;document.body.style.overflow="hidden";setTimeout(()=>$("#lgPhone").focus(),60)}
 function closeLogin(){$("#lgOv").hidden=true;document.body.style.overflow="";clearInterval(lgT)}
 function lgStep(k){$$(".lg-step").forEach(f=>f.hidden=+f.dataset.ls!==k);
   $(".lg2").classList.toggle("s1",k===1);
@@ -3955,7 +3964,7 @@ $("#lgOtpForm").onsubmit=async e=>{e.preventDefault();const code=otpIn().map(x=>
 $("#lgNameForm").onsubmit=async e=>{e.preventDefault();const n=$("#lgName").value.trim(),m=nameMsg(n);if(fmark("lgName",m))return;
   const em=$("#lgEmail").value.trim();try{await ACC.api.saveProfile(ACC.user.id,{full_name:n,email:em||null,phone:ACC.user.phone});ACC.profile={...(ACC.profile||{}),full_name:n,email:em||null}}catch(x){fmark("lgName",friendly(x));return}
   accHeader();closeLogin();toast(`Welcome, ${n.split(" ")[0]}! Your account is ready.`);lgDone()};
-function lgDone(){if(lgAfter){const f=lgAfter;lgAfter=null;f()}else if(!$("#bForm").hidden){accFillCheckout()}else showAccount()}
+function lgDone(){if(lgAfter){const f=lgAfter;lgAfter=null;Promise.resolve(ACC.loading).catch(()=>{}).then(()=>f())}else if(!$("#bForm").hidden){accFillCheckout()}else showAccount()}
 /* account page */
 function showAccount(tab){if(!ACC.user){openLogin();return}const b=document.body;b.classList.add("warm");
   if(!b.classList.contains("page-account")){b.classList.remove("page-results","page-ttd","page-tours");b.classList.add("page-account");try{history.pushState({p:"account"},"")}catch(e){}}
@@ -4117,7 +4126,7 @@ function openPkg(id){const t=TOURS.find(x=>x.id===id);if(!t)return;
   $("#pkDate").min=iso(addDays(today,1));
   if(ACC.user){$("#pkPhone").value=ACC.user.phone;if(ACC.profile&&ACC.profile.full_name)$("#pkName").value=ACC.profile.full_name}
   $("#pkOv").hidden=false;document.body.style.overflow="hidden";$("#pkOv .pk").scrollTop=0;
-  $("#pkForm").onsubmit=async e=>{e.preventDefault();const er=contactErr("pkName","pkPhone");if(er.length)return;
+  $("#pkForm").onsubmit=async e=>{e.preventDefault();const er=contactErr("pkName","pkPhone");if(er.length)return;if(needLogin(()=>$("#pkForm").requestSubmit(),"pkg"))return;
     const ad=+$("#pkAd").value,ch=+$("#pkCh").value,at=new Date().toISOString();
     const r={kind:"pkg",ref:"SY-P-"+Math.random().toString(36).slice(2,7).toUpperCase(),at,pkg:t.id,darshan:[t.name],date:$("#pkDate").value||"",flexible:!$("#pkDate").value,adults:ad,children:ch,seniors:0,pax:ad+ch,from:$("#pkCity").value.trim(),travel:"Tour",
       name:$("#pkName").value.trim(),phone:cleanPhone($("#pkPhone").value),whatsapp:true,email:"",language:"",callTime:"",notes:"",status:"new",history:[{status:"new",at}]};
@@ -4183,7 +4192,7 @@ $("#qkPax").innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}"${i==
 $("#qkCity").innerHTML=NAMES.map(n=>`<option${n==="Bengaluru"?" selected":""}>${n}</option>`).join("");
 $("#qkDate").min=iso(addDays(today,1));
 document.addEventListener("focusin",e=>{if(!ACC.user||!e.target.closest("#qkForm"))return;if(!$("#qkName").value&&ACC.profile&&ACC.profile.full_name)$("#qkName").value=ACC.profile.full_name;if(!$("#qkPhone").value)$("#qkPhone").value=ACC.user.phone});
-$("#qkForm").onsubmit=async e=>{e.preventDefault();const er=contactErr("qkName","qkPhone");if(er.length){$("#qkErr").hidden=false;$("#qkErr").textContent="Please fill the highlighted fields.";return}$("#qkErr").hidden=true;
+$("#qkForm").onsubmit=async e=>{e.preventDefault();const er=contactErr("qkName","qkPhone");if(er.length){$("#qkErr").hidden=false;$("#qkErr").textContent="Please fill the highlighted fields.";return}if(needLogin(()=>$("#qkForm").requestSubmit(),"cab"))return;$("#qkErr").hidden=true;
   const sel=$("#qkPkg"),label=sel.options[sel.selectedIndex].text,n=+$("#qkPax").value,at=new Date().toISOString();
   const r={kind:"pkg",ref:"SY-Q-"+Math.random().toString(36).slice(2,7).toUpperCase(),at,pkg:sel.value,darshan:[label],date:$("#qkDate").value||"",flexible:!$("#qkDate").value,adults:n,children:0,seniors:0,pax:n,from:$("#qkCity").value,travel:"—",
     name:$("#qkName").value.trim(),phone:cleanPhone($("#qkPhone").value),whatsapp:true,email:"",language:"",callTime:"",notes:"",status:"new",history:[{status:"new",at}]};
